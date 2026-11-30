@@ -67,14 +67,16 @@ Select your client below for setup instructions. During setup, you'll see an app
 
 | Scope | What it allows |
 | --- | --- |
-| `analytics:read` | Read your Juicebox recruiting analytics |
-| `agents:write` | Create and calibrate recruiting agents on your behalf |
+| `analytics:read` | Read your Juicebox recruiting data, including candidate details that can use export credits |
+| `agents:write` | Create, start, pause and close recruiting agents, including outreach they're set up to send |
 | `shortlist:write` | Add candidates to your project shortlists |
 | `candidates:write` | Update shortlisted candidates' stages, stars and tags, which can stop their sequences, or remove them from a shortlist |
 | `tags:write` | Create, rename, recolor and delete your organization's tags |
 
+If your AI client doesn't request every scope, the approval screen lists the missing ones under **Also allow (optional)**. They're unchecked by default. Check any you want to grant before you select **Approve**. Your connection then includes those scopes along with the ones your client requested.
+
 <Note>
-  Connections approved before the `shortlist:write`, `candidates:write`, and `tags:write` scopes were added don't include them. To use the shortlist, candidate, and tag write tools, disconnect Juicebox in your AI client and connect it again, then select **Approve**.
+  Connections approved before the `shortlist:write`, `candidates:write`, and `tags:write` scopes were added don't include them. To use the shortlist, candidate, and tag write tools, disconnect Juicebox in your AI client and connect it again. On the approval screen, check any missing scopes under **Also allow (optional)**, then select **Approve**.
 </Note>
 
 ### **Claude Connectors**
@@ -184,7 +186,7 @@ Jane Doe at Acme Corp
 
 **Tag tool**
 
-- manage\_tags — Creates, renames, recolors, or deletes one of your organization's tags. Requires the `tags:write` scope. Tags are org-wide, so changes show for everyone. You can't delete a tag while any candidate still has it, and you can't rename or delete mandatory tags such as "Do not contact". If a new name looks like an existing tag, the client asks you to confirm before creating a separate one. Available on any paid plan.
+- manage\_tags — Creates, renames, recolors, or deletes one of your organization's tags. Requires the `tags:write` scope. Tags are org-wide, so changes show for everyone. You can't delete a tag while any candidate still has it, and you can't rename or delete mandatory tags such as "Do not contact". Tag names can be up to 64 characters. If a new name looks like an existing tag, the client asks you to confirm before creating a separate one. Available on any paid plan.
 
 **Project tool**
 
@@ -214,7 +216,7 @@ To keep Juicebox fast and reliable, the MCP server limits how much each user can
 | check\_agent\_status | — | 120 | 500 |
 
 - **Tags per call:** update\_candidates accepts at most 10 tags per call, across all tags added and removed.
-- **Organization tag limit:** An organization can have at most 50 tags. manage\_tags refuses to create tags past this limit, so delete unused tags first. update\_candidates doesn't create new tags past the limit.
+- **Organization tag limit:** An organization can have at most 1,000 tags. manage\_tags refuses to create tags past this limit, so delete unused tags first. update\_candidates doesn't create new tags past the limit.
 - **Tag-list changes:** Creating, renaming, recoloring, and deleting tags (including tags that update\_candidates creates) is limited to 10 changes per minute and 100 per day per user.
 
 ## **Export limits**
