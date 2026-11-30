@@ -168,6 +168,67 @@ Full column list: `First name`, `Last name`, `Location`, `LinkedIn`, `Email`, `P
 
 For a broader overview of export methods across Juicebox, see [Exports](/exports).
 
+## Source from your network with the Agent
+
+Your Agent can check your company's network for you and draft intro requests to the coworkers who know each candidate. Use it when you want warm paths into a role without filtering searches or opening each profile yourself.
+
+<Note>
+  Network sourcing in the Agent is available on the Business plan. Your company's network must be set up first. See [Setting up Network Sourcing](#setting-up-network-sourcing).
+</Note>
+
+### Ask who your coworkers know
+
+Open the Agent for the role and either select the **Source from my company's network** [Blend](/blends) or ask in your own words. The Agent answers two kinds of questions:
+
+- **Who fits the role:** The Agent checks the people its search finds against your coworkers' connections and overlaps and returns the people a coworker knows, ranked by tie strength and fit.
+- **Which of your leads you have a connection to:** The Agent checks the Agent's newest 500 leads against your company's network. Any connection or overlap counts.
+
+```text
+Does anyone at my company know someone who might be a fit for this role?
+Which of my leads do we have a connection to?
+Who does Angela know for this role?
+Does anyone here know Jane Doe?
+```
+
+You can scope a lookup to specific coworkers by name, or to a team, such as "only our sales team." To ask about one candidate, name them and the Agent lists the coworkers who know them.
+
+### Review the referrals table
+
+Results appear in a referrals table in the chat. Each row shows the candidate, the coworkers who know them, and how strong each tie is.
+
+- **Employee filter:** Select one or more employees to see only the people they know. Select **All employees** to clear the filter.
+- **Strength filter:** Select one or more strengths: **Strong**, **Medium**, or **Weak**. A LinkedIn connection appears as Strong.
+
+You can also ask the Agent to narrow the table, for example "just the strong ties" or "only Mack's connections."
+
+### Request intros
+
+After a lookup, the Agent offers next steps, such as **Request intros on Slack**, **Request intros by email**, or adding the profiles to a sequence or shortlist.
+
+<Steps>
+  <Step title="Pick a next step">
+    Select how you want to reach out, or ask the Agent in your own words.
+  </Step>
+  <Step title="Confirm who to reach">
+    Before drafting anything, the Agent suggests a group and explains why, for example "I'd start with the 38 strong ties." The Agent waits for you to confirm or name a different group. If you selected people in the table or named them, the Agent drafts for exactly those people without suggesting first.
+  </Step>
+  <Step title="Review the drafts">
+    The Agent drafts one message per coworker, written as you. When a coworker knows several candidates, the Agent lists them all in one message. Edit any draft before you send it.
+  </Step>
+  <Step title="Send">
+    Send each intro request by email, or as a Slack DM from your own Slack account. Slack DMs sent as you end with a "Sent using Juicebox" footer.
+  </Step>
+</Steps>
+
+To send intros on Slack, connect your own Slack account when the Agent prompts you. You don't need an admin to install Juicebox for Slack first. See [Juicebox for Slack](/juicebox-for-slack#connect-your-own-slack-account).
+
+After an intro request goes out, Juicebox:
+
+- Adds each candidate to the Agent's project shortlist at the **Intro Requested** stage.
+- Logs the intro request on each candidate's contact activity.
+
+The Agent also marks coworkers who were already asked about a candidate, with the date and channel, so you don't ask the same person twice.
+
 ## Use network snippets to personalize outreach
 
 When a candidate shares a connection, employer, or school with one of your employees, Juicebox will automatically generate a personalized snippet you can include in your sequence emails.
