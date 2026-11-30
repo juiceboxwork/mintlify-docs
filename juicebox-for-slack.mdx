@@ -326,6 +326,16 @@ After selecting the button, they sign in to Juicebox, confirm which Slack identi
 
 If they're already linked, `@Juicebox account` confirms who they're connected as. The link only works within your Juicebox organization.
 
+### Connect your own Slack account
+
+Members can connect their own Slack account to Juicebox so the Agent can send messages from it, such as intro requests from [Network Sourcing](/network-sourcing#source-from-your-network-with-the-agent). An admin doesn't need to install the Juicebox Slack app in your workspace first.
+
+To connect, select **Connect Slack** on the card the Agent shows in the chat, or select **Manage** on the Slack card on the **Integrations** page. Slack opens in a new tab so you can approve access for your account.
+
+- Messages the Agent sends from your account arrive as DMs from you and end with a "Sent using Juicebox" footer.
+- If your company's workspace is already connected, connect the account you use in that workspace. Juicebox asks you to reconnect if your account is in a different workspace.
+- If an admin removes the Slack integration from your organization, Juicebox also disconnects members' own Slack accounts.
+
 ## Actions to try in Slack
 
 | Action | Example prompt |
@@ -394,7 +404,7 @@ When you connect Slack, Juicebox requests the following scopes:
 
 <AccordionGroup>
   <Accordion title="Can anyone in my Slack workspace connect Juicebox to a channel?">
-    Connecting the Slack workspace to Juicebox is a one-time setup done from the **Integrations** tab in Juicebox, and requires a Juicebox admin. Non-admins see the **Connect to Slack** button but can't use it.
+    Connecting the Slack workspace to Juicebox is a one-time setup done from the **Integrations** tab in Juicebox, and requires a Juicebox admin. Non-admins see the **Connect to Slack** button but can't use it. Members can still [connect their own Slack account](#connect-your-own-slack-account) so the Agent can send messages from it.
 
     Once the workspace is connected, anyone with access to a project can link it to a Slack channel from the **Projects** page. See [what you need to link a channel](#set-up-in-three-steps).
 
