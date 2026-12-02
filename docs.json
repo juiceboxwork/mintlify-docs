@@ -82,6 +82,7 @@
               "sequences",
               "add-profiles",
               "sequence-tracking",
+              "outbox",
               "analytics",
               "maximize-replies",
               "email-deliverability",

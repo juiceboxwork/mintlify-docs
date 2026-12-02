@@ -1,0 +1,157 @@
+---
+title: "Outbox"
+description: "See every sequence email in send order, check each day's sending capacity, and pause, resume, stop, or edit emails in one place."
+---
+
+## Introduction
+
+The outbox lists every sequence email from the mailboxes you can send from, in the order the emails send. Use it to answer two questions:
+
+- Why hasn't this email gone out yet?
+- How many more emails can my mailboxes send this week?
+
+The outbox covers all of your sequences at once. You can also pause, resume, or stop outreach and edit a scheduled email without opening each sequence.
+
+<Frame caption="Example data.">
+  ![Outbox page with the date range and mailbox filters, the daily sends chart, and the list of sequence emails](/images/sequences/outbox-overview.png)
+</Frame>
+
+## Open the outbox
+
+1. Open **Sequences** from the left-hand menu.
+2. Find the **Schedule** chart.
+3. Select **View Outbox** below the chart.
+
+<Frame>
+  ![Schedule chart on the Sequences page with the View Outbox link in the bottom-right corner](/images/sequences/outbox-view-link.png)
+</Frame>
+
+You can also open the outbox from a single sequence. Open the sequence, then select **View Outbox** below its **Schedule** chart. The outbox opens filtered to that sequence.
+
+## Filter the outbox
+
+Use the controls at the top of the page and above the list to narrow what you see.
+
+- **Date range:** Select the dates to open the calendar. Choose a start and end date, then select **Apply**. Select **Reset** to return to the default range, which covers 7 days before and 7 days after today.
+- **Mailbox:** Choose one or more mailboxes. The outbox starts with your own mailboxes selected. If you don't own a mailbox, it shows every mailbox you can send from.
+- **Search for recipient:** Enter a recipient's name or email address.
+- **Sequence:** Choose one sequence, or leave it on **All sequences**.
+- **Status:** Choose one or more statuses, or leave it on **All statuses**.
+
+Your date range, mailbox, sequence, and status filters are saved in the page link. Copy the link from your browser to share the same view with a team member. The recipient search is not saved in the link.
+
+<Note>
+  A team member who opens your link sees only the mailboxes and sequences they have access to.
+</Note>
+
+## Check sending capacity
+
+The chart at the top of the outbox shows how many emails the selected mailboxes send each day in the date range.
+
+- **sent** counts emails that have gone out.
+- **scheduled** counts emails that are waiting to send.
+- **daily limit** is the dashed line. It is the most emails the selected mailboxes can send in one day, combined.
+
+Compare each day's bar to the dashed line to see how much room is left. A bar that reaches the line means the selected mailboxes are full for that day.
+
+Each mailbox has its own daily limit. Hover over **daily limit** and select **Change limits in Integrations** to adjust it. See [Per-mailbox daily send limit](/email-deliverability#per-mailbox-daily-send-limit) for defaults and maximums.
+
+To see one day's emails, select that day in the chart. The list narrows to that day, and the day appears as a button next to the filters. Select the button, or select the day again, to return to the full date range.
+
+<Note>
+  Paused emails are not counted in the chart. The chart counts every email from the selected mailboxes, including emails from private sequences you can't open. Those emails do not appear in the list.
+</Note>
+
+## Read the list
+
+Each row is one email. The list shows the recipient, the email's status, the subject with its step number and sequence, the mailbox it sends from, and the send time.
+
+| Status | What it means |
+| --- | --- |
+| **Scheduled** | The email is waiting for its scheduled send time. |
+| **In queue** | The email is ready to send and is waiting its turn in the mailbox's queue. |
+| **Paused** | The email is on hold because its run is paused. |
+| **Sent** | The email went out. |
+| **Bounced** | The email could not be delivered. |
+| **Error** | The email failed to send. |
+| **Cancelled** | The email was cancelled before it sent. |
+
+Hover over a **Bounced**, **Error**, or **Cancelled** status to see why. For example, the recipient replied or unsubscribed, someone stopped the run, or the mailbox was disconnected.
+
+Select a row to open its sequence. Select a recipient's name to open their profile on the **Sequences** tab.
+
+### Send time
+
+**Send time** shows when the email went out. For an email that has not sent yet, it shows the scheduled time.
+
+- An **In queue** email shows **About** and a time. Each mailbox sends one queued email every 2 minutes, so this time is an estimate.
+- An orange clock icon means the email moved to a different day than originally planned. Hover over the send time to see the original date and the likely cause.
+
+An email can move because of your organization's [blackout dates](/sequences#blackout-dates) or because its run was paused. If the cause was not recorded, the tooltip says so. In that case, the cause may be the mailbox's daily limit when the candidate was enrolled, or a pause and resume.
+
+<Frame caption="Example data.">
+  ![Tooltip on a send time showing the originally planned date and blackout dates as the likely cause](/images/sequences/outbox-send-time-moved.png)
+</Frame>
+
+## Edit, pause, resume, or stop from a row
+
+A run is one candidate's progress through a sequence. Pause, resume, and stop apply to the whole run, not only to the email in the row.
+
+Select **…** at the end of a row to open its menu.
+
+<Frame caption="Example data.">
+  ![Row menu in the outbox with Edit email, Pause run, and Stop run](/images/sequences/outbox-row-menu.png)
+</Frame>
+
+- **Edit email** opens the email in a side panel. Change the subject or message, then select **Save**. Your changes apply to this recipient's email only.
+- **Pause run** puts the candidate's remaining emails on hold.
+- **Resume run** restarts a paused run.
+- **Stop run** ends the run. Select **Stop** to confirm.
+
+<Frame caption="Example data.">
+  ![Edit email side panel with the subject, message editor, Cancel, and Save](/images/sequences/outbox-edit-email.png)
+</Frame>
+
+<Warning>
+  Stopping a run cannot be undone. The candidate's remaining emails won't send.
+</Warning>
+
+A few things to know:
+
+- You can edit an email while its status is **Scheduled**, **In queue**, or **Paused**. If the email is **In queue**, your changes may arrive too late.
+- A row has no menu and its checkbox is unavailable when the candidate's sequence has finished or stopped.
+- A run that was paused by a send error does not show **Resume run**.
+
+## Act on several runs at once
+
+1. Select the checkbox on each row you want. A checkbox selects the row's run, so two emails from the same run count once.
+2. Review the bar at the bottom of the page. It shows how many runs you selected.
+3. Select **Pause**, **Resume**, or **Stop**.
+
+<Frame caption="Example data.">
+  ![Three selected rows in the outbox with the bulk bar showing Pause, Resume, and Stop](/images/sequences/outbox-bulk-actions.png)
+</Frame>
+
+Each button shows how many of the selected runs it applies to:
+
+- **Pause** applies to active runs.
+- **Resume** applies to paused runs. Runs paused by a send error are not resumed.
+- **Stop** applies to every selected run.
+
+To select many runs quickly, select the checkbox in the list header. Then choose one of these options:
+
+- Select the runs shown in the list.
+- Enter a **Number of runs** and, if needed, a number for **Skip initial runs**. Select **Continue**. Juicebox selects that many runs in send order, including runs further down the list.
+
+You can select up to 100 runs at a time. Select **×** in the bar to clear your selection. Changing a filter also clears it.
+
+## What you can see
+
+- **Mailboxes:** The outbox includes your own mailboxes, public mailboxes, and private mailboxes shared with you. See [Public and private mailboxes](/email-integrations#public-and-private-mailboxes). A disconnected mailbox stays in the list so you can see which emails are waiting on it.
+- **Sequences:** Emails from private sequences you don't have access to are left out of the list.
+
+## Related
+
+- [Sequences](/sequences): create and edit sequences.
+- [Sequence Tracking](/sequence-tracking): review candidates and results for one sequence.
+- [Email Deliverability](/email-deliverability): set daily limits and protect your sender reputation.
