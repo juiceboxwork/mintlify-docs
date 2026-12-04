@@ -22,6 +22,34 @@ Next, select **Invite Members**. You can then send an email invitation to your t
 
 When inviting a team member, a popup will appear indicating you'll be charged based on your contract. Click accept to complete the invitation.
 
+### Assign tags when you invite
+
+Admins, including view-only admins, can assign [member tags](/help/account/roles-and-permissions#special-permissions-agents-tags-and-analytics) as part of the invitation. Use this to group new teammates by team or office before they join.
+
+1. In the invite row, select the **Tags** field. It shows **None** until you add a tag.
+2. Choose existing tags or create new ones. Each person can have up to 10 tags.
+3. Send the invitation.
+
+The **Tags** field shows the first tag and a count for the rest, for example **EMEA +2**. Juicebox applies the tags when the person joins your organization. If the person already has tags, the invitation's tags replace them. An invitation without tags leaves their existing tags unchanged.
+
+### Invite in bulk from a CSV
+
+To invite many people at once, select **Bulk invite** on the **Team members** page, then upload a CSV file. Select **Download template** in the **Bulk invite from CSV** dialog to start from an example file.
+
+The CSV requires `email` and `seat_type` columns. The `name`, `analytics_admin`, `agent_access`, and `tags` columns are optional. In the `tags` column, separate multiple tags with semicolons:
+
+```csv
+email,seat_type,name,analytics_admin,agent_access,tags
+ava.chen@example.com,member,Ava Chen,true,false,EMEA;Delivery
+noah.kim@example.com,member,Noah Kim,yes,yes,Sourcing
+jane.doe@example.com,member,,,,
+```
+
+- Tags must be 32 characters or fewer and start with a letter or digit. They can contain letters, digits, spaces, and `- _ : . / + &`.
+- If a row has invalid tags or more than 10 tags, the dialog shows a **Some tags won't be applied** warning before you send. Juicebox still invites the person, without those tags.
+- If you upload a row for someone who already has a pending invitation, the row's tags replace that invitation's tags. A blank `tags` cell leaves the existing tags unchanged.
+- A row that has tags but is missing an email or seat type is reported as an error.
+
 ## Adding additional seats
 
 If you need to purchase additional seats before inviting team members, you can do so through your account settings without contacting support:
@@ -37,6 +65,8 @@ If you need to purchase additional seats before inviting team members, you can d
 Once you send the invitation, the team member will need to accept it to join your organization. If they log in and see a "free trial" status instead of being part of your Growth plan organization, they should check for [pending invites](https://app.juicebox.ai/account?tab=invites) and accept the invitation.
 
 ![Pending invitations](/images/help/plans/add-team-members-2.png)
+
+If any pending invitation has tags, the **Pending invitations** tab shows a **Tags** column. You can't edit tags on a pending invitation. Searching on the **Pending invitations** tab also matches tag names, so you can find every invitation with a given tag.
 
 ### Resend a pending invitation
 

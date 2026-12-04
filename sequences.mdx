@@ -13,6 +13,8 @@ Connect a mailbox from **Integrations** before sending email. See [Email Integra
 
 Open **Sequences** from the left-hand menu. This page shows your sequences, outreach performance, and scheduled activity. Select a sequence to view its candidates and results, or select **New sequence** to create one.
 
+To see every scheduled and sent email across your sequences, select **View Outbox** below the **Schedule** chart. See [Outbox](/outbox).
+
 ## Creating a sequence
 
 1. Open **Sequences** and select **New sequence**.
@@ -87,6 +89,21 @@ You can use a different sender for each step, such as a recruiter for the first 
 - **Multi thread:** each sender starts a separate thread. Review the subject for each new email. A later step from a new sender starts a new thread by default.
 
 A follow-up in an existing thread shows **Reply to Step** and the step number instead of a new subject field.
+
+#### Start a new thread on a later step
+
+When a sequence uses one sender, each later email replies in the thread of the email before it by default. Use the **Send as reply** checkbox beside **From** on a later email step to control this:
+
+- **Checked:** the email goes out as a reply in the existing thread.
+- **Unchecked:** the email starts a new thread. Enter a subject for that step. The subject is required. Later steps reply in the new thread.
+
+Steps that already open a thread, such as the first email, show a **New thread** label instead of the checkbox.
+
+Use a new thread when a follow-up changes topic, such as sharing a different role, or when you want a fresh subject line after several unanswered replies.
+
+You can also ask Composer chat or the sourcing Agent to make a step start a new thread, for example, "Make step 3 start a new thread."
+
+**Send as reply** isn't available on sequences with multiple senders. Use the **Single thread** and **Multi thread** options instead.
 
 ### Customize the subject line
 
