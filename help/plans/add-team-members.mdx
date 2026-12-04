@@ -48,7 +48,7 @@ jane.doe@example.com,member,,,,
 - Tags must be 32 characters or fewer and start with a letter or digit. They can contain letters, digits, spaces, and `- _ : . / + &`.
 - If a row has invalid tags or more than 10 tags, the dialog shows a **Some tags won't be applied** warning before you send. Juicebox still invites the person, without those tags.
 - If you upload a row for someone who already has a pending invitation, the row's tags replace that invitation's tags. A blank `tags` cell leaves the existing tags unchanged.
-- A row that has tags but is missing an email or seat type is reported as an error.
+- Juicebox reports an error for any row that has tags but is missing an email or seat type.
 
 ## Adding additional seats
 
