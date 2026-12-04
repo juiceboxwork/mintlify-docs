@@ -11,7 +11,7 @@ Network Sourcing enables recruiters to identify and engage candidates via their 
 
 With Network Sourcing, you will be able to utilize an employee’s professional network using two different sources:
 
-1. **Connections:** These are the direct connections uploaded by team members. Once added, they can be used to identify or filter candidates who may already have an existing relationship with someone at your company.
+1. **Connections:** LinkedIn connections that team members upload. We only use each connection’s profile URL. Connections don’t update automatically, so request and upload a fresh file to refresh.
 2. **Overlaps:** These are inferred relationships Juicebox automatically identifies based on an employee’s shared work or education history. We analyze factors such as overlapping tenure, company or school size, or team alignment within a company to surface candidates employees _may_ know.
 
 <Tip>
@@ -94,6 +94,13 @@ Now that your teammates’ overlaps and connections are available, you can begin
 #### **1. Filter by network**
 
 Within the Juicebox General filters, there will be an option to **Filter by Network.** Here, you will be able to select whether you want to filter by LinkedIn connections, Overlaps or both, and across all employees or only a select few.
+
+When you filter by Overlaps, or by LinkedIn connections and Overlaps together, you can also set a minimum strength:
+
+- **Low and above:** keeps every connection and every overlap.
+- **Medium and above** or **High only:** keeps overlaps that meet the minimum, and drops connections from teammates whose large networks grade below it.
+
+With LinkedIn connections and Overlaps together, a candidate passes when either their connection or their overlap meets the minimum. With Overlaps only, a candidate still needs an overlap, but a qualifying connection lets a weaker overlap through. Searches that filter by LinkedIn connections only ignore the minimum strength and return every connection. See [Network Sourcing Definitions](#network-sourcing-definitions) for how Juicebox grades strength.
 
 ![Screenshot 2026-04-22 at 5.26.05 PM](https://raw.githubusercontent.com/juiceboxwork/docs/kb-migration/images/network-sourcing/Screenshot_2026-04-22_at_5-26-05_PM.png)
 
@@ -186,7 +193,9 @@ The snippet surfaces the shared context, ie. a mutual teammate, overlapping comp
 
 - **Connections:** These are the direct LinkedIn connections uploaded by team members. Once added, they can be used to identify or filter candidates who may already have an existing relationship with someone at your company.
 - **Overlaps:** These are inferred relationships Juicebox will automatically identify based on an employee’s shared work or education history. We analyze factors such as overlapping tenure, company or school size, or team alignment within a company to surface candidates employees _may_ know.
-- **Confidence scores:** Each overlap will be assigned a confidence score in order to identify the strength of that overlap:
+- **Confidence scores:** Juicebox grades each overlap and each connection as High, Medium, or Low to identify the strength of that relationship:
   - **High:** These represent the strongest and most meaningful signals, where there is a high likelihood the candidate is closely connected to a teammate or has worked with them directly.
   - **Medium:** These are solid signals indicating a shared experience, though the relationship may be less direct or less recent.
   - **Low:** These represent weaker or more indirect signals, where a connection may exist but is less certain or more distant.
+- **Connection strength:** Juicebox grades a LinkedIn connection by the size of the uploading teammate's network. Connections from teammates with smaller networks rank higher. Connections from teammates with very large networks rank lower, because a large network makes any single connection less likely to be a close relationship. If Juicebox doesn't know a teammate's network size, their connections stay High.
+- **Candidate strength:** When a candidate has both a connection and an overlap with a teammate, Juicebox uses whichever of the two is stronger.

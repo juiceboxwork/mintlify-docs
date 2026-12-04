@@ -18,17 +18,15 @@ To export your connections to Juicebox, follow the steps below:
   If you receive a ZIP file instead of a CSV file from LinkedIn, this is normal — simply extract the ZIP file to access the `Connections.csv` file inside, then upload that CSV to Juicebox as described.
 
   Juicebox supports up to 500 profiles per upload, so if your connections file contains more than 500 rows, you'll need to split it into multiple CSV files of 500 rows or fewer and upload them separately.
+
+  **Fields we use:** Juicebox only needs the profile URL from your connections file. Email addresses, companies, and titles aren't required, so your upload still works if LinkedIn leaves those fields out of the export.
 </Note>
 
 ## Troubleshooting CSV import issues
 
-If your CSV import fails, check whether your LinkedIn export file contains a "Notes" section at the top before the connection data. Open the CSV file and verify that the very first row starts with the header:
+If your CSV import fails, check whether your LinkedIn export file contains a "Notes" section at the top before the connection data.
 
-```
-First Name, Last Name, URL, Email Address, Company, Position, Connected On
-```
-
-If you see notes or other text above this header, delete those rows so the header becomes the first row, save the file, and re-upload it to Juicebox.
+The first row must be the header row, and it must include a URL column. Delete any text above the header, save the file, and upload it again.
 
 <Tip>
   Uploaded connections power [Network Sourcing](/network-sourcing), which surfaces candidates your team already has a path to.
