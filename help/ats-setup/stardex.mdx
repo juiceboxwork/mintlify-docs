@@ -1,0 +1,194 @@
+---
+title: "Stardex Integration Set-up"
+description: "Connect Stardex to Juicebox."
+sidebarTitle: "Stardex"
+---
+
+<img src="/images/help/ats-setup/new-2026-09/stardex/logo.png" alt="Stardex logo" width="64" height="64" />
+
+## About the integration
+
+Connect Stardex to Juicebox to import jobs and start searches from their job descriptions. You can also export profiles with resumes to a selected job. Existing candidates can be identified in Juicebox and used for rediscovery, subject to the access granted to the connection.
+
+## Before you start
+
+You must be an administrator of your Stardex account. To check your role:
+
+1. In Stardex, click **Settings** in the lower-left corner.
+
+   <Frame caption="Open Settings in Stardex.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-01.png" alt="Settings in the lower-left corner of Stardex." width="760" />
+   </Frame>
+
+2. On the **Organization** tab, click **Members & Org Profile**.
+
+   <Frame caption="Open Members & Org Profile on the Organization tab.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-02.png" alt="Members & Org Profile in the left menu of the Organization tab." width="760" />
+   </Frame>
+
+3. In the **Organization** window, click **Members**.
+
+   <Frame caption="Open Members in the Organization window.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-03.png" alt="Members in the Organization window." width="760" />
+   </Frame>
+
+4. Find your row and confirm that your role is **Admin**.
+
+Open **Integrations** in Juicebox, select **Stardex**, and choose **Activate**. Keep the connection window open while completing the steps below. If the integration is not visible, ask [Juicebox Support](mailto:support@juicebox.ai) to confirm access for your account.
+
+<Note>
+The screenshots show vendor settings or the connection window provided by Kombo. Use the credentials, source labels, permissions, and URLs from your own connection; screenshot values are examples.
+</Note>
+
+## Create the candidate source field
+
+1. In Stardex, click **Settings** in the lower-left corner.
+2. On the **Organization** tab, click **Data Model**.
+
+   <Frame caption="Open Data Model on the Organization tab.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-06.png" alt="Data Model in the left menu of the Organization tab." width="760" />
+   </Frame>
+
+3. Click **Create field** to add a custom field to persons.
+
+   <Frame caption="Create a custom field.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-07.png" alt="Create field button above the Custom Fields list." width="760" />
+   </Frame>
+
+4. Enter `k_candidate_source` as the **Field Name**.
+5. Select **Text** as the **Data Type**.
+6. Click **Add Custom Field**.
+
+   <Frame caption="Name the field k_candidate_source and set the data type to Text.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-08.png" alt="Add New Custom Field window with the field name k_candidate_source and the data type Text." width="760" />
+   </Frame>
+
+<Note>
+The connection writes the candidate source to this field when it creates a new person. Enter the field name exactly as shown. If the source cannot be written, the export can fail.
+</Note>
+
+## Create an API key
+
+1. In **Settings**, open the **Email & other integrations** tab.
+
+   <Frame caption="Open the Email & other integrations tab.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-09.png" alt="Email & other integrations tab in Stardex Settings." width="760" />
+   </Frame>
+
+2. In the left menu, click **API access & Webhooks**.
+
+   <Frame caption="Open API access & Webhooks.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-10.png" alt="API access & Webhooks in the left menu." width="760" />
+   </Frame>
+
+3. Click **Create key**.
+
+   <Frame caption="Create a new API key.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-11.png" alt="Create key button on the API keys page." width="760" />
+   </Frame>
+
+4. Enter a name for the key.
+5. Under **Access**, select **Custom**.
+
+   <Frame caption="Name the key and select Custom access.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-12.png" alt="Create API key window with a key name and the Custom access option selected." width="760" />
+   </Frame>
+
+6. In the list of resources, select every **Read** and **Write** permission, except the permissions for **Tasks**, **Lists**, and **Meetings & recordings**.
+
+   <Frame caption="Select the Read and Write permissions.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-13.png" alt="Read and Write permissions selected for People through Companies & contacts." width="760" />
+   </Frame>
+
+   <Frame caption="Leave Tasks, Lists, and Meetings & recordings unselected.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-14.png" alt="Permissions list with Tasks, Lists, and Meetings & recordings unselected." width="760" />
+   </Frame>
+
+7. Click **Create key** in the lower-right corner of the window.
+8. Copy the API key from the window that opens. Stardex shows the key only once.
+
+   <Frame caption="Copy the API key.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-16.png" alt="Copy your API key window." width="760" />
+   </Frame>
+
+## Enter the API key in Juicebox
+
+Paste the API key into the Juicebox connection window and click **Set up integration**.
+
+<Frame caption="Paste the Stardex API key into the connection window.">
+  <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-17.png" alt="API key field in the connection window." width="420" />
+</Frame>
+
+## Set up webhooks
+
+After you enter the API key, the connection window asks you to set up webhooks.
+
+1. In Stardex, return to the **API access & Webhooks** page. Scroll to the bottom and click **Add Endpoint**.
+
+   <Frame caption="Add a webhook endpoint in Stardex.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-18.png" alt="Add Endpoint button in the Endpoints list." width="760" />
+   </Frame>
+
+2. Copy the **Webhook URL** from the connection window.
+
+   <Frame caption="Copy the Webhook URL from the connection window.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-19.png" alt="Webhook URL in the connection window." width="420" />
+   </Frame>
+
+3. Paste the URL into the **Endpoint URL** field in Stardex.
+
+   <Frame caption="Paste the Webhook URL into the Endpoint URL field.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-20.png" alt="Endpoint URL field for a new endpoint in Stardex." width="760" />
+   </Frame>
+
+4. Under **Subscribe to events**, select the events listed in your connection window. The list depends on the access your connection requests.
+
+   <Frame caption="Select the events listed in your connection window.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-21.png" alt="Subscribe to events list in Stardex." width="760" />
+   </Frame>
+
+5. Click **Create** at the bottom of the page.
+
+   <Frame caption="Create the endpoint.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-22.png" alt="Create button below the Subscribe to events list." width="760" />
+   </Frame>
+
+6. Copy the **Signing Secret** from the endpoint page in Stardex.
+
+   <Frame caption="Copy the Signing Secret from Stardex.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-23.png" alt="Signing Secret on the endpoint page in Stardex." width="760" />
+   </Frame>
+
+7. Paste the signing secret into the connection window and click **Complete setup**.
+
+   <Frame caption="Paste the signing secret and complete setup.">
+     <img src="/images/help/ats-setup/new-2026-09/stardex/setup-51176789916049-24.png" alt="Signing Secret field and Complete setup button in the connection window." width="420" />
+   </Frame>
+
+## Confirm the integration
+
+Finish the connection window and return to Juicebox. Confirm that the connection has completed, then allow the initial sync to populate your data.
+
+- Check that the expected jobs appear in Juicebox.
+- Find a known candidate and confirm that the information available matches your configured access.
+- Export a test profile with a resume to a selected job, then verify the application in Stardex.
+
+If validation fails, check the credentials, account or region, and permission list shown in the connection window. Contact Juicebox Support if the expected data is still missing.
+
+## Limitations
+
+An existing person with the same LinkedIn URL or email is reused. Only the LinkedIn link is written. Other social links are dropped. Stardex stores documents on the person, so a resume is added to the person and not to a specific application.
+
+## Using the integration
+
+Start from an imported job on the [Projects](/projects) page to create a search linked to that job.
+
+To send a profile to Stardex, follow the [export steps](/exports) and select the connected ATS and intended job.
+
+Learn how to work with existing candidates in [Talent Rediscovery](/talent-rediscovery).
+
+## Support
+
+For help, contact [support@juicebox.ai](mailto:support@juicebox.ai). For an overview of available workflows, see [ATS Integrations](/ats-integrations).
+
+ATS-side setup reference: [Kombo's Stardex connection guide](https://help.kombo.dev/hc/en-us/articles/51176789916049-Stardex-How-do-I-link-my-account).
