@@ -20,14 +20,12 @@ The outbox covers all of your sequences at once. You can also pause, resume, or 
 ## Open the outbox
 
 1. Open **Sequences** from the left-hand menu.
-2. Find the **Schedule** chart.
-3. Select **View Outbox** below the chart.
+2. Find the **Your schedule** chart.
+3. Select **View Outbox** in the chart header.
 
-<Frame>
-  ![Schedule chart on the Sequences page with the View Outbox link in the bottom-right corner](/images/sequences/outbox-view-link.png)
-</Frame>
+The outbox opens on the same 7, 14, or 30 day range as the chart. To open the outbox on a single day, hover over or tap that day in the chart, then select **View Outbox** in the card that appears. See [Your schedule](/sequences#your-schedule).
 
-You can also open the outbox from a single sequence. Open the sequence, then select **View Outbox** below its **Schedule** chart. The outbox opens filtered to that sequence.
+You can also open the outbox from a single sequence. Open the sequence, then select **View Outbox** in the header of its **Schedule** chart. The outbox opens filtered to that sequence.
 
 ## Filter the outbox
 
@@ -49,8 +47,9 @@ Your date range, mailbox, sequence, and status filters are saved in the page lin
 
 The chart at the top of the outbox shows how many emails the selected mailboxes send each day in the date range.
 
-- **sent** counts emails that have gone out.
-- **scheduled** counts emails that are waiting to send.
+- **Sent** counts emails that have gone out.
+- **Queued** counts emails that are sending now. This segment appears only when emails are queued.
+- **Scheduled** counts emails that are waiting for their send time.
 - **daily limit** is the dashed line. It is the most emails the selected mailboxes can send in one day, combined.
 
 Compare each day's bar to the dashed line to see how much room is left. A bar that reaches the line means the selected mailboxes are full for that day.
@@ -120,7 +119,7 @@ Select **…** at the end of a row to open its menu.
 A few things to know:
 
 - You can edit an email while its status is **Scheduled**, **In queue**, or **Paused**. If the email is **In queue**, your changes may arrive too late.
-- A row has no menu and its checkbox is unavailable when the candidate's sequence has finished or stopped.
+- When the candidate's sequence has finished or stopped, the row has no menu and its checkbox is unavailable.
 - A run that was paused by a send error does not show **Resume run**.
 
 ## Act on several runs at once
@@ -149,7 +148,7 @@ You can select up to 100 runs at a time. Select **×** in the bar to clear your 
 ## What you can see
 
 - **Mailboxes:** The outbox includes your own mailboxes, public mailboxes, and private mailboxes shared with you. See [Public and private mailboxes](/email-integrations#public-and-private-mailboxes). A disconnected mailbox stays in the list so you can see which emails are waiting on it.
-- **Sequences:** Emails from private sequences you don't have access to are left out of the list.
+- **Sequences:** The list leaves out emails from private sequences you don't have access to.
 
 ## Related
 
