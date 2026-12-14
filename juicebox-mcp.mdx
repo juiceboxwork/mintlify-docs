@@ -1,11 +1,11 @@
 ---
 title: "Juicebox MCP"
-description: "Connect Claude, ChatGPT, Cursor or any MCP client to Juicebox to read your recruiting analytics and create or calibrate Agents from your AI tool."
+description: "Connect Claude, ChatGPT, Cursor or any MCP client to Juicebox to read your recruiting analytics, create or calibrate Agents, and run outreach sequences from your AI tool."
 ---
 
 The Juicebox Model Context Protocol (MCP) server lets AI models and agents access and interact with your Juicebox data through a standardized interface.
 
-Connect it to Claude, ChatGPT, Grok Bot, Cursor, or any other MCP-compatible tool to read your recruiting analytics and create or calibrate agents in Juicebox, all without leaving your AI client.
+Connect it to Claude, ChatGPT, Grok Bot, Cursor, or any other MCP-compatible tool to read your recruiting analytics, create or calibrate agents, and build and run outreach sequences in Juicebox, all without leaving your AI client.
 
 ## **Permissions & access**
 
@@ -72,11 +72,17 @@ Select your client below for setup instructions. During setup, you'll see an app
 | `shortlist:write` | Add candidates to your project shortlists |
 | `candidates:write` | Update shortlisted candidates' stages, stars and tags, which can stop their sequences, or remove them from a shortlist |
 | `tags:write` | Create, rename, recolor and delete your organization's tags |
+| `sequences:write` | Create and edit sequences and their steps, settings, images and attachments, plus organization sending settings |
+| `outreach:write` | Enroll candidates in sequences, pause, resume or stop sequence runs, and change your own sending preferences |
 
 If your AI client doesn't request every scope, the approval screen lists the missing ones under **Also allow (optional)**. They're unchecked by default. Check any you want to grant before you select **Approve**. Your connection then includes those scopes along with the ones your client requested.
 
 <Note>
   Connections approved before the `shortlist:write`, `candidates:write`, and `tags:write` scopes were added don't include them. To use the shortlist, candidate, and tag write tools, disconnect Juicebox in your AI client and connect it again. On the approval screen, check any missing scopes under **Also allow (optional)**, then select **Approve**.
+</Note>
+
+<Note>
+  Connections approved before the `sequences:write` and `outreach:write` scopes were added don't include them. To use the sequence, enrollment, run, and sending settings tools, disconnect Juicebox in your AI client and connect it again. On the approval screen, check any missing scopes under **Also allow (optional)**, then select **Approve**.
 </Note>
 
 ### **Claude Connectors**
@@ -161,7 +167,16 @@ If your organization's Power Platform data policies restrict connectors, they al
 **Shortlist tools**
 
 - search\_shortlist — Lists the candidates saved to a project's shortlist, with optional filters (e.g. by title or school). You can also filter by tag name (`tags`), tag ID (`tagIds`), or whether a candidate is starred (`starred`). Read-only, and only for projects you're allowed to see. Available on the Business plan.
-- get\_candidate\_details — Pulls richer details on specific shortlisted candidates that the quick list doesn't include—like total years of experience and job tenure—so you can filter or analyze on those. Available on the Business plan.<br />
+- get\_candidate\_details — Pulls richer details on specific shortlisted candidates that the quick list doesn't include—like total years of experience and job tenure—so you can filter or analyze on those. Available on the Business plan.
+- get\_network — Shows which coworkers know each shortlisted candidate. For each candidate, it returns up to 5 coworkers with their tie strength, whether the candidate is in their uploaded LinkedIn connections, and the companies or schools they shared, with start and end dates. Available on the Business plan and uses no export credits. Hiring managers and sequence seats can't use it.
+
+To spot warm paths across a whole shortlist in one call, pass `includeNetwork: true` to search\_shortlist. Each row then gets a network summary: how many coworkers know the candidate and which coworker has the strongest tie. Use get\_network for the full details. The network summary is opt-in, available on the Business plan, and uses no export credits. On other plans, or if the network can't be read, the rows come back without the summary and with a note explaining why.
+
+For example, you can ask your AI client:
+
+```text
+Who on my team knows the candidates on the Senior Backend Engineer shortlist? Show the strongest connections first.
+```
 
 **Shortlist and candidate write tools**
 
@@ -191,6 +206,53 @@ Jane Doe at Acme Corp
 **Project tool**
 
 - get\_project — Gives a summary of one project: its basic info plus how much is in it (number of saved searches and shortlisted candidates). Available on the Business plan.
+
+**Sequence tools**
+
+These tools let you list, read, create, and edit outreach sequences without leaving your AI client. Creating or editing a sequence never sends email. Edits don't change runs that are already in progress. Requires the `sequences:write` scope to create or edit, and available on any paid plan.
+
+- list\_sequences and get\_sequence — List your organization's sequences and read one sequence's steps and settings. Work with the `analytics:read` or `sequences:write` scope.
+- open\_sequence\_editor — Opens an interactive sequence editor card in your AI client, where you can review and edit a sequence's steps.
+- create\_sequence — Creates a new sequence, either blank or from copy you wrote.
+- edit\_sequence\_step and update\_sequence\_settings — Change a sequence's steps and settings.
+- upload\_sequence\_image and upload\_sequence\_attachment — Add images and attachments to a sequence's emails.
+- save\_sequence — Saves your changes to a sequence.
+- test\_sequence\_step — Renders one saved email step for a shortlisted candidate and can send it as a test to your own inbox only.
+
+For example, you can ask your AI client:
+
+```text
+Create a three-step sequence for the Senior Backend Engineer project, then send me a test of the first step.
+```
+
+**Enrollment tools**
+
+These tools enroll shortlisted candidates in a sequence. Requires the `outreach:write` scope and edit access to the project. Available on any paid plan.
+
+1. preview\_enrollment\_cost — Shows how many credits enrolling the candidates will use before anything is drafted.
+2. draft\_enrollment — Drafts the personalized emails for each candidate. Your AI client opens an enrollment preview card where you can review and edit the drafts.
+3. enroll\_in\_sequence — Enrolls the candidates using the drafts you reviewed. Enrolled candidates receive email on the sequence's schedule.
+
+You can enroll up to 50 candidates per call. Drafts expire 24 hours after they're created, so enroll before then or draft again.
+
+```text
+Enroll the starred candidates on the Senior Backend Engineer shortlist in the "Backend outreach" sequence. Show me the cost and the drafts first.
+```
+
+**Sequence run tools**
+
+- list\_sequence\_runs — Lists a sequence's runs, so you can see who is enrolled and where each run stands. Works with the `analytics:read` or `sequences:write` scope.
+- manage\_sequence\_runs — Pauses, resumes, or stops up to 50 runs per call. Name runs by run ID or by candidate within a sequence or project. Requires the `outreach:write` scope. If resuming a run changes its schedule, the tool tells you.
+
+**Sending settings tools**
+
+- get\_sending\_settings — Shows the sending settings in effect: your own preferences, your organization's sending settings, and a sequence's unsubscribe link and sender daily caps. It also shows where each setting comes from and whether you can change it. Requires the `sequences:write` scope.
+- update\_my\_sending\_settings — Changes your own sending preferences. Requires the `outreach:write` scope and is available to every seat on a paid plan.
+- update\_org\_sending\_settings — Changes your organization's sending settings. Requires the `sequences:write` scope. Only admins can change organization settings.
+
+<Note>
+  Free-plan users, read-only admins, and hiring managers without a sequence seat can't edit sequences or enroll candidates. If your organization has email sending blocked, the sequence tools refuse every request.
+</Note>
 
 **Agent tools**
 
