@@ -220,7 +220,7 @@ After a lookup, the Agent offers next steps, such as **Request intros on Slack**
   </Step>
 </Steps>
 
-If the Agent can't find a coworker in your company's employee list, it searches your own Slack workspace for them by name and drafts to the matching Slack account. The draft shows that account's Slack name so you can check it's the right person. If several Slack members match, the Agent asks which one you mean.
+If the Agent can't find a coworker in your company's employee list, it searches your own Slack workspace for them by name and drafts to the matching Slack account. The draft shows that account's Slack name so you can check it's the right person. If several Slack members match, the Agent asks which one you mean. Searching Slack requires your own connected Slack account. If you haven't connected Slack, or connected it before coworker search was available, the Agent drafts nothing and shows a **Connect Slack** card. After you connect, the Agent drafts again.
 
 To send intros on Slack, connect your own Slack account when the Agent prompts you. You don't need an admin to install Juicebox for Slack first. See [Juicebox for Slack](/juicebox-for-slack#connect-your-own-slack-account).
 
@@ -230,6 +230,20 @@ After an intro request goes out, Juicebox:
 - Logs the intro request on each candidate's contact activity.
 
 The Agent also marks coworkers who were already asked about a candidate, with the date and channel, so you don't ask the same person twice.
+
+### Check replies to Slack intros
+
+After you send intro requests as Slack DMs, come back to the Agent's web chat and ask who answered. The Agent reads your coworkers' replies and emoji reactions to those DMs, including replies in the DM's thread. It then tells you who can make an intro and can add those candidates to the shortlist.
+
+```text
+Who replied to my intro requests?
+Which coworkers said they can intro me?
+Shortlist the candidates Jordan agreed to introduce.
+```
+
+- The Agent reads only the intro DMs you sent from your own Slack account through Juicebox. Unless you name specific candidates, it reads only intros sent from this Agent.
+- The Agent summarizes replies instead of quoting them. Juicebox doesn't store the text of Slack replies. It keeps only who was asked, about whom, when, and whether they replied, reacted, or haven't answered yet.
+- Reading replies requires your own connected Slack account. If you connected Slack before this was available, the Agent asks you to reconnect.
 
 ## Use network snippets to personalize outreach
 
