@@ -34,7 +34,21 @@ Juicebox will tag profiles that already exist in Bullhorn. You will see the last
 
 ![View in ATS](/images/help/ats-setup/bullhorn-3.png)
 
-## Setting up the integration
+## Before you start
+
+You must be a Bullhorn administrator to connect the integration. To check, open the Bullhorn **Menu**. Administrators see **Admin** in the menu.
+
+<Frame>
+  <img src="/images/help/ats-setup/bullhorn-9.png" alt="Admin in the Bullhorn menu" width="300" />
+</Frame>
+
+If you are not an administrator, ask your Bullhorn administrator or IT department to set up the integration.
+
+<Note>
+  The screenshots show Bullhorn or the connection pop-up provided by Kombo. Screenshot values are examples.
+</Note>
+
+## Connect Bullhorn to Juicebox
 
 1. Navigate to the **Integrations** tab on the Juicebox platform.
 
@@ -44,24 +58,76 @@ Juicebox will tag profiles that already exist in Bullhorn. You will see the last
 
    ![Activate Bullhorn](/images/help/ats-setup/bullhorn-5.png)
 
-3. You will see a pop-up asking to activate your integration. Note that you must be an administrator of Bullhorn in order to link to Juicebox successfully.
+3. In the connection pop-up, enter your Bullhorn username and click **Continue**. The username identifies the data center that hosts your Bullhorn data. If Bullhorn Support gave you a different username together with a Client ID and Client Secret, enter that username.
 
-   ![Activation pop-up](/images/help/ats-setup/bullhorn-6.png)
+   <Frame>
+     <img src="/images/help/ats-setup/bullhorn-10.png" alt="Bullhorn username field in the connection pop-up" width="300" />
+   </Frame>
 
-4. After reviewing privacy information, you will be prompted to log in to Bullhorn via Merge and connect your account.
+4. If the connection pop-up shows **Obtain your Bullhorn REST API credentials**, follow the steps in [Request REST API credentials from Bullhorn](#request-rest-api-credentials-from-bullhorn), then return to the pop-up.
+5. Click **Sign in with Bullhorn**.
 
-   ![Log in via Merge](/images/help/ats-setup/bullhorn-7.png)
+   <Frame>
+     <img src="/images/help/ats-setup/bullhorn-12.png" alt="Sign in with Bullhorn button in the connection pop-up" width="300" />
+   </Frame>
 
-5. After logging into your account in a new window, you will be brought back to the Juicebox platform, where the integration will be completed.
+6. A Bullhorn window opens. Enter the credentials of your Bullhorn admin user, or of an API user that you created for the integration. Then click **Log In**.
 
-   ![Integration completed](/images/help/ats-setup/bullhorn-8.png)
+   <Frame>
+     <img src="/images/help/ats-setup/bullhorn-13.png" alt="Log In button in the Bullhorn window" width="373" />
+   </Frame>
 
-Congratulations! You have successfully integrated Bullhorn and Juicebox.
+After you log in, the Bullhorn window closes and the connection is established.
 
 <Note>
   It may take a few minutes for all data to sync between Juicebox and Bullhorn. Wait up to 10 minutes to ensure all data has been synced.
 </Note>
 
+## Request REST API credentials from Bullhorn
+
+The connection pop-up may show an **Obtain your Bullhorn REST API credentials** step. If you see this step, you must request a **Client ID** and a **Client Secret** from Bullhorn before you can continue.
+
+<Frame>
+  <img src="/images/help/ats-setup/bullhorn-11.png" alt="Obtain your Bullhorn REST API credentials step in the connection pop-up" width="300" />
+</Frame>
+
+1. Create a support ticket in your Bullhorn Resource Center.
+2. In the ticket, request your **Client ID** and **Client Secret**. Ask Bullhorn to register the redirect URI that the connection pop-up shows. You can use this template message from Kombo's guide:
+
+   ```text
+   Dear Bullhorn Support Team,
+
+   I would like to request the Client ID and Client Secret for API access associated with our company account.
+
+   We would like to register the following redirect URI:
+
+   https://connect.kombo.dev/v1/oauth/bullhorn/callback
+
+   Kindly provide these details at your earliest convenience. Your assistance is greatly appreciated.
+
+   Warm regards,
+
+   [Your Full Name]
+   [Your Company Name]
+   ```
+
+   If your connection pop-up shows a different redirect URI, use the redirect URI from your pop-up.
+
+3. After Bullhorn Support sends the credentials, enter the **Client ID** and the **Client Secret** in the connection pop-up and continue.
+
+## Troubleshooting
+
+If you can't log in through the Bullhorn window, follow these steps.
+
+1. If the Bullhorn window is still open, close it.
+2. Log in to Bullhorn on your usual Bullhorn login page, not through the connection pop-up. Use the same credentials that you entered in the Bullhorn window. If you are already logged in, log out and log in again.
+
+   If you can't log in on your usual login page, your credentials are invalid. You likely need to reset your password.
+
+3. Stay logged in to Bullhorn. Return to the connection pop-up and log in through the Bullhorn window again.
+
 ## Support
 
 For an overview of all integration features, see [ATS Integrations](/ats-integrations). If you're facing any issues with your integration, contact our support team at [support@juicebox.ai](mailto:support@juicebox.ai).
+
+ATS-side setup reference: [Kombo's Bullhorn connection guide](https://help.kombo.dev/hc/en-us/articles/17847586001297-Bullhorn-How-do-I-link-my-account).
