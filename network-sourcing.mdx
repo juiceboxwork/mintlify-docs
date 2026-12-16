@@ -220,7 +220,11 @@ After a lookup, the Agent offers next steps, such as **Request intros on Slack**
   </Step>
 </Steps>
 
-If the Agent can't find a coworker in your company's employee list, it searches your own Slack workspace for them by name and drafts to the matching Slack account. The draft shows that account's Slack name so you can check it's the right person. If several Slack members match, the Agent asks which one you mean. Searching Slack requires your own connected Slack account. If you haven't connected Slack, or connected it before coworker search was available, the Agent drafts nothing and shows a **Connect Slack** card. After you connect, the Agent drafts again.
+When you name a coworker to message, the Agent first looks them up by name in your own Slack workspace and drafts to the matching Slack account. The lookup only sees people you can see in Slack. It leaves out guests, bots, people from other companies, and anyone without an email on their Slack profile. The draft shows that account's Slack name so you can check it's the right person. If several Slack members match, or only a first name matches, the Agent asks which one you mean. If Slack can't find them, the Agent looks in your company's employee list instead.
+
+If you don't say whether to send by Slack or email, the Agent asks before drafting.
+
+Searching Slack requires your own connected Slack account. If you haven't connected Slack, or connected it before coworker search was available, the Agent drafts the coworkers it can reach through the employee list. For the rest, it asks whether you want to connect Slack. If you say yes, the Agent shows a **Connect Slack** card and drafts the remaining coworkers after you connect.
 
 To send intros on Slack, connect your own Slack account when the Agent prompts you. You don't need an admin to install Juicebox for Slack first. See [Juicebox for Slack](/juicebox-for-slack#connect-your-own-slack-account).
 
