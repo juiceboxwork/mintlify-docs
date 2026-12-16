@@ -72,8 +72,8 @@ Select your client below for setup instructions. During setup, you'll see an app
 | `shortlist:write` | Add candidates to your project shortlists |
 | `candidates:write` | Update shortlisted candidates' stages, stars and tags, which can stop their sequences, or remove them from a shortlist |
 | `tags:write` | Create, rename, recolor and delete your organization's tags |
-| `sequences:write` | Create and edit sequences and their steps, settings, images and attachments, plus organization sending settings |
-| `outreach:write` | Enroll candidates in sequences, pause, resume or stop sequence runs, and change your own sending preferences |
+| `sequences:write` | Create, edit and archive sequences and their steps, settings, images and attachments, change who can open them, plus organization sending settings |
+| `outreach:write` | Enroll candidates in sequences, apply sequence edits to people already enrolled, pause, resume or stop sequence runs, reply to candidates by email, mark runs interested or not interested, finish your LinkedIn and call tasks, and change your own sending preferences |
 
 If your AI client doesn't request every scope, the approval screen lists the missing ones under **Also allow (optional)**. They're unchecked by default. Check any you want to grant before you select **Approve**. Your connection then includes those scopes along with the ones your client requested.
 
@@ -209,20 +209,28 @@ Jane Doe at Acme Corp
 
 **Sequence tools**
 
-These tools let you list, read, create, and edit outreach sequences without leaving your AI client. Creating or editing a sequence never sends email. Edits don't change runs that are already in progress. Requires the `sequences:write` scope to create or edit, and available on any paid plan.
+These tools let you list, read, create, and edit outreach sequences without leaving your AI client. Creating or editing a sequence never sends email. Edits don't change runs that are already in progress unless you apply them with apply\_sequence\_edits. Requires the `sequences:write` scope to create or edit, and available on any paid plan.
 
-- list\_sequences and get\_sequence — List your organization's sequences and read one sequence's steps and settings. Work with the `analytics:read` or `sequences:write` scope.
+- list\_sequences and get\_sequence — List your organization's sequences and read one sequence's steps and settings. Work with the `analytics:read` or `sequences:write` scope. list\_sequences leaves out archived sequences by default. Pass `archived: true` to list only archived sequences.
 - open\_sequence\_editor — Opens an interactive sequence editor card in your AI client, where you can review and edit a sequence's steps.
 - create\_sequence — Creates a new sequence, either blank or from copy you wrote.
 - edit\_sequence\_step and update\_sequence\_settings — Change a sequence's steps and settings.
 - upload\_sequence\_image and upload\_sequence\_attachment — Add images and attachments to a sequence's emails.
 - save\_sequence — Saves your changes to a sequence.
 - test\_sequence\_step — Renders one saved email step for a shortlisted candidate and can send it as a test to your own inbox only.
+- apply\_sequence\_edits — Applies a sequence's saved message edits to the people already in it. Requires the `outreach:write` scope. Your AI client first calls it without confirming, which changes nothing and returns how many people it would update and how many it can't. It only applies the edits after you confirm. Each person's unsent steps get the sequence's current subject, body, signature, files and unsubscribe link, personalized for that person. Emails already sent never change. Delays, schedule, senders, CC and BCC stay as each person was enrolled. People whose steps were added, removed or reordered since they were enrolled can't be updated. With many people, it can take several minutes.
+- archive\_sequence — Archives or unarchives a sequence. Archiving hides the sequence from the sequence list, stops its active runs from sending, and keeps anyone from being enrolled. Nothing is deleted. Before archiving, your AI client tells you how many active runs the sequence has, whether it has paused runs, and which agents use it. If the sequence has active or paused runs, you choose whether to pause or stop them. Pausing or stopping runs also requires the `outreach:write` scope. Unarchiving happens right away. Runs paused by archiving stay paused until you resume them with manage\_sequence\_runs.
+- update\_sequence\_access — Makes a sequence private or shared, and adds or removes a private sequence's collaborators by teammate name or email. Everyone in your organization can open and edit a shared sequence. Only the owner, collaborators and admins can open a private one. Only the sequence's owner or an admin can change whether it's private or shared, and only before anyone has been enrolled in it. Making a sequence shared removes its collaborators. If you have the sequence open in the Juicebox app, reload it after the change.
+- get\_sender\_options — Lists the mailboxes you can send from, including teammates' mailboxes shared with you, and the link to connect a new one. Pass a sequence to also see whether its emails name a sender and every way to give it a working sender, with the scope each fix needs. Read-only. Works with the `analytics:read`, `sequences:write`, or `outreach:write` scope. Your AI client calls it when a sequence can't send because its sender is missing or broken. If you have no mailboxes, connect one in Juicebox first.
 
 For example, you can ask your AI client:
 
 ```text
 Create a three-step sequence for the Senior Backend Engineer project, then send me a test of the first step.
+```
+
+```text
+I updated the second step of the "Backend outreach" sequence. Apply the change to everyone already in it.
 ```
 
 **Enrollment tools**
@@ -235,6 +243,8 @@ These tools enroll shortlisted candidates in a sequence. Requires the `outreach:
 
 You can enroll up to 50 candidates per call. Drafts expire 24 hours after they're created, so enroll before then or draft again.
 
+If draft\_enrollment skips a candidate because they have no usable email, give your AI client an address for them. edit\_enrollment\_draft adds that address, saves it to the candidate's profile as **Add Email** does in the app, and drafts only that candidate into the preview. Your AI client only uses an address you provide. It never guesses or looks one up.
+
 ```text
 Enroll the starred candidates on the Senior Backend Engineer shortlist in the "Backend outreach" sequence. Show me the cost and the drafts first.
 ```
@@ -243,6 +253,31 @@ Enroll the starred candidates on the Senior Backend Engineer shortlist in the "B
 
 - list\_sequence\_runs — Lists a sequence's runs, so you can see who is enrolled and where each run stands. Works with the `analytics:read` or `sequences:write` scope.
 - manage\_sequence\_runs — Pauses, resumes, or stops up to 50 runs per call. Name runs by run ID or by candidate within a sequence or project. Requires the `outreach:write` scope. If resuming a run changes its schedule, the tool tells you.
+- mark\_run\_response — Marks up to 50 runs as replied, with the candidate `interested` or `not_interested`. Use it when a candidate answered somewhere Juicebox can't see, such as a LinkedIn message or a call, or to correct how a reply was classified. Marking ends the run for good. Its unsent steps are cancelled and its open LinkedIn and call tasks are archived. It doesn't change the candidate's pipeline stage, so use update\_candidates for that. Requires the `outreach:write` scope.
+
+**Reply tools**
+
+These tools let you reply to candidates by email on a sequence run. They use the same reply drafts as the Juicebox app, so a draft you save from your AI client shows up in Juicebox and the other way around. Requires the `outreach:write` scope. Replies are email only. Answer LinkedIn messages on LinkedIn.
+
+- get\_reply\_draft — Shows the message the reply answers and the saved draft exactly as it would go out, including the sender, recipients, CC, BCC, subject and attachments. Juicebox often drafts a reply automatically when a candidate writes back. Sends nothing.
+- save\_reply\_draft — Writes or changes the reply draft: its body, CC, BCC, attachments and sender. The recipient and subject follow the conversation and can't be changed. Sends nothing.
+- delete\_reply\_draft — Deletes the reply draft. A deleted draft can't be restored. Sends nothing.
+- send\_reply — Sends the saved draft to the candidate. Your AI client only sends a draft after showing it to you and you approve that exact version. After any change, it asks again. Drafts with unfilled placeholders are refused unless you say to send them as they are.
+
+```text
+Show me the reply draft for Jane Doe in the "Backend outreach" sequence. Suggest Thursday at 2pm for a call, then send it once I approve.
+```
+
+**Task tools**
+
+These tools work with your own LinkedIn and call tasks: the sequence steps you do by hand. Juicebox can't send LinkedIn messages or place calls. Your AI client gives you the message, link or phone number, then marks the task once you've done it. Requires the `outreach:write` scope. Available to every seat on a paid plan except read-only admins.
+
+- list\_outreach\_tasks — Lists your open LinkedIn connection, LinkedIn message, and call tasks, newest first. Each task includes the candidate and either the LinkedIn profile and message to send, or the phone number and call notes. Read-only.
+- finish\_outreach\_tasks — Finishes up to 50 tasks per call. Pass `done` when you did the task, `skip` to skip it and continue the sequence, or `skip_and_stop` to skip it and stop the candidate's run. Stopping a run can't be undone. Marking a task `done` or `skip` moves the sequence to its next step, which can be an email that goes out soon. Hiring managers can mark tasks `done` or `skip`, but not `skip_and_stop`.
+
+```text
+What LinkedIn and call tasks do I have? I sent the connection request to Jane Doe, so mark that one done.
+```
 
 **Sending settings tools**
 
