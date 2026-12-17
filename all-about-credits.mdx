@@ -25,6 +25,8 @@ As a Juicebox user, your plan includes three kinds of usage:
 
 For details on the Agent credits, enrichments, and exports in your plan, go to [Settings > Usage](https://app.juicebox.ai/account?tab=usage) in your Juicebox account. Enrichments and export credits **do not roll over** on the monthly plan. For annual plans, the full year quantity is granted upfront.
 
+When you upgrade your plan or add seats mid-cycle, you keep your unused enrichments. Juicebox adds the prorated difference between your old and new plan's enrichments for the rest of the period. The upgrade pop-up notes that this period's credits and enrichments are prorated. When you downgrade or your plan renews, Juicebox replaces your enrichment balance with the new period's enrichments.
+
 ### Agent credits
 
 On the Starter and Growth plans, you can run as many Agents as you like. Agent credits are the only limit. Each lead an Agent delivers uses **5 credits**.
@@ -44,7 +46,11 @@ On annual plans, Juicebox adds 12 months of credits upfront. For example, a Grow
 
 #### Rollover
 
-At each renewal, Juicebox adds your new credits. Unused credits roll over, up to 2× the credits your plan grants each period, including add-ons. Unused credits above that cap expire. If you cancel your plan or upgrade to Business, your remaining Agent credits expire.
+After a renewal, your total Agent credit balance is at most 2× the credits your plan grants each period, including add-ons. At each renewal, Juicebox adds the full credits for the new period. From your unused credits, Juicebox keeps at most 1× your plan credits. The rest expire.
+
+For example, a Growth organization with 2 seats gets 3,000 credits per month. If 4,000 credits are unused at renewal, Juicebox keeps 3,000 of them and adds 3,000 new credits. Your balance is 6,000 credits, and the other 1,000 unused credits expire.
+
+If you cancel your plan or upgrade to Business, your remaining Agent credits expire.
 
 #### Add-on credits (Growth plan)
 
@@ -84,7 +90,16 @@ On the Starter and Growth plans, **Pause on weekends** is on by default, so Agen
 
 #### Track your credits
 
-A credits tracker appears next to your account in the sidebar. Hover over it or select it to see your remaining balance. **Settings > Usage** shows your balance, the credits included with your plan, your add-on, and a history of credits granted and leads delivered.
+A credits tracker appears next to your account in the sidebar. Hover over it or select it to see your remaining balance.
+
+[Settings > Usage](https://app.juicebox.ai/account?tab=usage) shows your total available credits, followed by two bars:
+
+- **Plan credits:** the credits left from this billing period, out of what your plan grants each period.
+- **Banked credits:** unused credits rolled over from your last billing period, plus any one-time bonus credits. The limit is 1× your plan credits. Juicebox uses banked credits before your plan credits.
+
+If your banked credits are above the 1× limit, a banner shows the extra credits and the date they expire if unused. If you scheduled a downgrade that lowers your credit limits, a banner says so. Admins can select **Undo downgrade** to keep the current plan.
+
+**Settings > Usage** also shows the credits included with your plan, your add-on, and a history of credits added and leads delivered.
 
 ### Using enrichments
 
