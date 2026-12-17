@@ -147,6 +147,18 @@ Once an admin sets that limit, you can go back to your Integrations tab and chan
 
 ![Screenshot 2026-06-24 at 1.56.41 PM](https://raw.githubusercontent.com/juiceboxwork/docs/kb-migration/images/email-integrations/Screenshot_2026-06-24_at_1-56-41_PM.png)
 
+### Default mailbox sending limit
+
+Org admins can set the daily sending limit that _newly_ connected mailboxes start with from **Settings → Organization → Email limits → Default mailbox sending limit**. Use it when you want every new mailbox in your organization to start at the same daily volume, such as a conservative limit for new domains.
+
+- The default must be a whole number from 20 up to your organization email sending limit.
+- New mailboxes start at the default whether they connect from the Integrations tab, the sequence setup card, or a mailbox invite.
+- Existing mailboxes keep their current limit. Reconnecting a mailbox also keeps its saved limit.
+- If no default is set, new mailboxes start at 100 emails per day, or at the organization email sending limit if that is lower.
+- Non-admins can see the default but can't change it.
+
+To change the limit of an existing mailbox, edit its max daily emails from the Integrations tab.
+
 ### Default mailbox access
 
 As a Juicebox admin, you can also set a default access level for all _newly_ connected mailboxes through **Settings → Organization → Default Mailbox Access**. Please note, existing mailbox integrations will not be affected and mailbox owners can change privacy settings through the Integrations tab.
