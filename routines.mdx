@@ -7,6 +7,12 @@ hidden: true
 
 A routine is a set of instructions that Juicebox runs on a schedule, without you starting it. Each run looks things up, such as your pipeline, your leads, or your ATS, and creates a report or tells you in your Agent chat or in a Slack DM. You build a routine by describing it in a chat, and you can test it before it runs for real.
 
+Routines is in beta and is available on the Business plan only. Organizations on the Free, Starter, or Growth plan don't see the **Routines** tab.
+
+<Note>
+  If your organization moves off the Business plan, Juicebox keeps your routines, but each run fails until your organization is back on the Business plan.
+</Note>
+
 <Note>
   Routines read and report. A routine does not edit a search, send outreach, or enroll candidates.
 </Note>
@@ -21,6 +27,14 @@ Open **Routines** from the left-hand menu. This page shows your routines, schedu
 - **Templates** lists ready-made routines.
 - **Search** filters the list by title, description, or creator.
 
+### Intro tour
+
+The first time you open **Routines**, a short tour introduces the page:
+
+1. An **Introducing Routines** card with a **Beta** badge. Select **Get started** to continue.
+2. **Describe your own** points to **New Routine**, where you tell the builder what to do and when.
+3. **Or start from a template** points to a template. Select **Use this template** to open the builder with that template.
+
 A routine is either **Running** or **Paused**. A paused routine keeps its schedule and history but does not run.
 
 You can have up to 5 routines. Paused routines count toward the limit.
@@ -28,10 +42,20 @@ You can have up to 5 routines. Paused routines count toward the limit.
 ## Creating a routine
 
 1. Open **Routines** and select **New Routine**.
-2. Describe what you want in the chat: what to check, when to run, and who gets the result.
-3. Answer any questions the builder asks, such as which agent the routine belongs to or how you want the result delivered.
-4. Review the draft beside the chat. It shows the title, the steps, and the schedule.
-5. Keep editing, test, or create the routine from the chat. Once created, it runs on its schedule.
+2. Describe what you want in the chat: what to check, when to run, and who gets the result. Or pick a template from **Start with a template** beside the chat.
+3. Answer any questions the builder asks, such as how you want the result delivered.
+4. Choose an Agent when the builder asks. See [Choose an Agent](#choose-an-agent).
+5. Review the draft beside the chat. It shows the title, the steps, and the schedule.
+6. Select **Test Routine** to try the draft, or keep editing in the chat.
+7. Select **Create Routine** in the header. Once created, the routine runs on its schedule.
+
+**Create Routine** stays disabled until the draft is ready. Hover over it to see why, for example:
+
+- **Available once the routine is drafted**
+- **Answer the question in the chat first**
+- **Choose an Agent first**
+- **See what the draft still needs in the chat**
+- **Still working on your last message**
 
 _[Screenshot needed: the New Routine dialog with the chat on one side and the draft on the other.]_
 
@@ -43,15 +67,29 @@ Example prompts:
 
 ### Start from a template
 
-Select a template on the **Templates** tab to open the builder and run its instructions.
+You can start from a template in two places:
+
+- On the **Templates** tab of the **Routines** page, select a template to open the builder with its instructions.
+- In **New Routine**, the builder suggests three templates beside the chat: **Scorecard Analysis**, **Monthly re-engagement list**, and **Weekly pipeline update**. Select **View all 6 templates** to see the full list.
+
+After you pick a template, you can change what it does and when it runs in the chat before you create it.
 
 | Template | What it does | Default schedule | Needs an ATS |
 | --- | --- | --- | --- |
-| **Lead Review Reminder** | Reminds you when your Agents have leads waiting for your review. | Every weekday at 9:00 AM | No |
-| **Pipeline Updates** | Sends how many people you sequenced for a role, and who replied. | Every Monday at 9:00 AM | No |
-| **Re-engagement List** | Finds people who weren't interested because of timing, at least 3 months ago. | Monthly | No |
-| **Scorecard Analysis** | Reads interview scorecards and suggests changes to your searches. | Every Monday at 9:00 AM | Yes |
-| **Feedback Chaser** | Messages interviewers who haven't submitted a scorecard after an interview. | Every weekday at 9:00 AM | Yes |
+| **Lead Review Reminder** | Sends you a Slack DM listing each Agent with leads waiting for your review. | Every weekday at 9:00 AM | No |
+| **Pipeline Updates** | Sends a Slack DM with how many people you sequenced for a role, how many were emailed and replied, and who replied since the last update. | Every Monday at 9:00 AM | No |
+| **Re-engagement List** | Sends a Slack DM listing people who said at least 3 months ago that they weren't interested because of timing. | Monthly | No |
+| **Booking Reminder** | Sends a Slack DM listing people who replied as interested in the last 7 days but haven't booked a first call. | Every weekday at 9:00 AM | No |
+| **Scorecard Analysis** | Reads new interview feedback and suggests changes to your search. | Every Monday at 9:00 AM | Yes |
+| **Reference Finder** | Finds coworkers who can give references for candidates who reached the offer stage. | Every weekday at 9:00 AM | Yes |
+
+**Booking Reminder** replaces the Feedback Chaser template. It groups people into those waiting on a reply from you and those you replied to who still haven't booked, longest-waiting first. Each entry includes what the person said, how many days it's been, and the next step. It leaves out anyone who has since said no and anyone you replied to in the last two days. When nobody is on the list, it doesn't message you.
+
+**Scorecard Analysis** reads only feedback submitted since the last run. On the first run, it reads feedback from the past week. The report marks each strength or concern as new or as one earlier runs also found, and fits on one page. Juicebox sends you a short summary with a link to the report as a Slack DM.
+
+Routines you already saved from a template keep their own instructions. Changing a template, or replacing it, doesn't change them. For example, a routine you created from Feedback Chaser keeps running as before.
+
+Templates that need an ATS are locked when your ATS isn't supported yet. The card shows the reason, such as **Not available for your ATS yet**. When no ATS is connected, the card shows **Connect ATS** instead.
 
 ### Create a routine from an Agent
 
@@ -59,6 +97,15 @@ You can also create a routine without leaving an Agent.
 
 - In the Agent's chat, ask for anything on a schedule. For example, "Every Friday at 4pm, summarize this week's replies." The Agent writes the routine and shows it in a pane beside the chat.
 - In the Agent's side panel, open **Routines** and click the **\+**. Pick a template, or select **Custom routine** to build one with the Agent.
+
+## Choose an Agent
+
+Each routine runs on an Agent. When the draft doesn't have one yet, the builder shows an **It needs an Agent.** card in the chat.
+
+1. Select **Choose an Agent**.
+2. Pick an Agent you own, are on the team of, or administer.
+
+To change the Agent later, ask the builder in the chat, for example "Run this on my Senior Backend Engineer Agent." The builder shows a **Change the Agent** card. Select **Choose an Agent** and pick the new one. The routine runs on the Agent you choose. This works in both **New Routine** and **Edit Routine**.
 
 ## Choose where results go
 
@@ -89,7 +136,7 @@ Juicebox checks what a routine relies on as you build it, and tells you in the c
 
 | Message | What to do |
 | --- | --- |
-| It needs a project. | Select **Choose a project** and pick one you own, are on the team of, or administer. |
+| It needs an Agent. | Select **Choose an Agent** and pick one you own, are on the team of, or administer. |
 | Slack is not installed for your organization. | Ask an admin to install Juicebox for Slack. See Juicebox for Slack. |
 | Your Slack account is not connected. | Connect your Slack account. See Connect a Slack identity to a Juicebox account. |
 | Your Slack account needs connecting again. | Reconnect your Slack account. |
@@ -100,11 +147,13 @@ Juicebox checks what a routine relies on as you build it, and tells you in the c
 
 A test runs the routine once, now, and delivers nothing. Use it to see what a run would send.
 
-1. Create the routine, or open an existing one with **Edit routine**.
-2. Select **Test routine**, or ask the builder to test it.
+1. In **New Routine**, choose an Agent for the draft. Or open an existing routine with **Edit Routine**.
+2. Select **Test Routine** in the header, or ask the builder to test it.
 3. Read the **Test result** card. It lists each message the run would have posted or sent, any report it would have saved, and the run's closing line.
 
 _[Screenshot needed: a Test result card showing "Would send a Slack DM to ...".]_
+
+You can test a draft before you create it. **Test Routine** is available as soon as the draft has an Agent. Until then, it shows **Available once an Agent is chosen**.
 
 A test can take a few minutes.
 
@@ -112,7 +161,7 @@ A test can take a few minutes.
 
 You can run the routine anytime, separately from the schedule.
 
-1. Open an existing routine with **Edit routine**.
+1. Open an existing routine with **Edit Routine**.
 2. Ask the builder to run the routine.
 
 The routine will then be triggered as if on schedule.
@@ -134,7 +183,7 @@ The page shows the routine's **Instructions**, **Schedule**, **Agent**, **Create
 
 ## Editing a routine
 
-1. Open the routine's menu and select **Edit routine**.
+1. Open the routine's menu and select **Edit Routine**.
 2. Tell the builder what to change: what it does, when it runs, or who gets the result.
 
 <Note>
