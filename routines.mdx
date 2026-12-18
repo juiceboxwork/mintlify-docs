@@ -1,0 +1,166 @@
+---
+title: "Routines "
+---
+
+## Introduction
+
+A routine is a set of instructions that Juicebox runs on a schedule, without you starting it. Each run looks things up, such as your pipeline, your leads, or your ATS, and creates a report or tells you in your Agent chat or in a Slack DM. You build a routine by describing it in a chat, and you can test it before it runs for real.
+
+<Note>
+  Routines read and report. A routine does not edit a search, send outreach, or enroll candidates.
+</Note>
+
+## Routines overview
+
+Open **Routines** from the left-hand menu. This page shows your routines, schedules and the templates you can start from. Select a routine to see its run history, or select **New routine** to create one.
+
+![Clean Shot 2026 12 17 At 4 23 44 Pm@2x](/images/CleanShot-2026-12-17-at-4.23.44-PM@2x.png "Clean Shot 2026 12 17 At 4 23 44 Pm@2x")
+
+- **Yours** lists the routines you created. Each card shows the title, its first step, who created it, its schedule in words, and the next run. They are private by default.
+- **Templates** lists ready-made routines.
+- **Search** filters the list by title, description, or creator.
+
+A routine is either **Running** or **Paused**. A paused routine keeps its schedule and history but does not run.
+
+You can have up to 5 routines. Paused routines count toward the limit.
+
+## Creating a routine
+
+1. Open **Routines** and select **New Routine**.
+2. Describe what you want in the chat: what to check, when to run, and who gets the result.
+3. Answer any questions the builder asks, such as which agent the routine belongs to or how you want the result delivered.
+4. Review the draft beside the chat. It shows the title, the steps, and the schedule.
+5. Keep editing, test, or create the routine from the chat. Once created, it runs on its schedule.
+
+_[Screenshot needed: the New Routine dialog with the chat on one side and the draft on the other.]_
+
+Example prompts:
+
+- "Every weekday at 9am, tell me which of my Agents have leads waiting for review."
+- "Every Monday, send me a Slack DM with how many people I sequenced for this role last week and who replied."
+- "Every weekday, remind interviewers who haven't submitted a scorecard."
+
+### Start from a template
+
+Select a template on the **Templates** tab to open the builder and run its instructions.
+
+| Template | What it does | Default schedule | Needs an ATS |
+| --- | --- | --- | --- |
+| **Lead Review Reminder** | Reminds you when your Agents have leads waiting for your review. | Every weekday at 9:00 AM | No |
+| **Pipeline Updates** | Sends how many people you sequenced for a role, and who replied. | Every Monday at 9:00 AM | No |
+| **Re-engagement List** | Finds people who weren't interested because of timing, at least 3 months ago. | Monthly | No |
+| **Scorecard Analysis** | Reads interview scorecards and suggests changes to your searches. | Every Monday at 9:00 AM | Yes |
+| **Feedback Chaser** | Messages interviewers who haven't submitted a scorecard after an interview. | Every weekday at 9:00 AM | Yes |
+
+### Create a routine from an Agent
+
+You can also create a routine without leaving an Agent.
+
+- In the Agent's chat, ask for anything on a schedule. For example, "Every Friday at 4pm, summarize this week's replies." The Agent writes the routine and shows it in a pane beside the chat.
+- In the Agent's side panel, open **Routines** and click the **\+**. Pick a template, or select **Custom routine** to build one with the Agent.
+
+## Choose where results go
+
+The builder asks how you want each run's result delivered.
+
+| Option | What happens |
+| --- | --- |
+| **Agent chat** | The result is posted in the project's Agent chat, like a message from the Agent. The routine needs a project. |
+| **Slack DM** | The result is sent as a direct message from your own Slack account, to you or to a team member by work email. |
+
+<Warning>
+  Slack DMs go out from your Slack account as soon as a run writes them. Nobody approves them first. Test the routine before you let it message other people.
+</Warning>
+
+A run can also save a report with or without an Agent (TODO: not live yet).
+
+## Set the schedule
+
+Describe the schedule in plain words, such as "every weekday at 9am", "every Monday and Thursday", or "every 2 days". Juicebox shows it back to you in words on the draft.
+
+- A routine runs in your timezone and keeps its local time across daylight saving changes.
+- A routine can run up to twice a day, with at least 60 minutes between runs.
+- An "every N days" schedule can be up to 90 days apart.
+
+## What a routine needs
+
+Juicebox checks what a routine relies on as you build it, and tells you in the chat when something is missing.
+
+| Message | What to do |
+| --- | --- |
+| It needs a project. | Select **Choose a project** and pick one you own, are on the team of, or administer. |
+| Slack is not installed for your organization. | Ask an admin to install Juicebox for Slack. See Juicebox for Slack. |
+| Your Slack account is not connected. | Connect your Slack account. See Connect a Slack identity to a Juicebox account. |
+| Your Slack account needs connecting again. | Reconnect your Slack account. |
+| No ATS is connected. | Connect your ATS. See ATS integrations. |
+| The ATS is not available to this account. | Contact your admin or Juicebox support. |
+
+## Testing a routine
+
+A test runs the routine once, now, and delivers nothing. Use it to see what a run would send.
+
+1. Create the routine, or open an existing one with **Edit routine**.
+2. Select **Test routine**, or ask the builder to test it.
+3. Read the **Test result** card. It lists each message the run would have posted or sent, any report it would have saved, and the run's closing line.
+
+_[Screenshot needed: a Test result card showing "Would send a Slack DM to ...".]_
+
+A test can take a few minutes.
+
+## Running a routine
+
+You can run the routine anytime, separately from the schedule.
+
+1. Open an existing routine with **Edit routine**.
+2. Ask the builder to run the routine.
+
+The routine will then be triggered as if on schedule.
+
+## Viewing results
+
+Select a routine to open its page.
+
+_[Screenshot needed: a routine's page with the run history and the details panel highlighted.]_
+
+The page shows the routine's **Instructions**, **Schedule**, **Agent**, **Created by**, and **Next run**, followed by its latest runs. Each run shows a status, a one-line summary, and any reports it saved.
+
+| Status | What it means |
+| --- | --- |
+| **Queued** | The run is waiting to start. |
+| **In progress** | The run is working. |
+| **Succeeded** | The run finished. Its summary says what it did, such as "3 messages sent" or "Nothing to do". |
+| **Failed** | The run stopped before it finished. The reason is shown in place of the summary. |
+
+## Editing a routine
+
+1. Open the routine's menu and select **Edit routine**.
+2. Tell the builder what to change: what it does, when it runs, or who gets the result.
+
+<Note>
+  Each change is saved as soon as the builder makes it. There is no separate save step.
+</Note>
+
+If the routine is attached to an Agent, you can also edit it from that Agent.
+
+On the routine's page, you can also rename the routine by editing its title, and move it to another Agent if applicable.
+
+Only the person who created a routine can edit, test, or duplicate it, because every run acts with that person's access.
+
+## Duplicating, pausing, or deleting a routine
+
+Open a routine's menu from its card or its page.
+
+- **Duplicate routine** makes a copy. When the routine has an Agent, you choose which Agent the copy belongs to.
+- **Pause routine** stops future runs. **Resume routine** starts them again.
+- **Delete routine** stops the routine for good.
+
+<Warning>
+  Deleting a routine cannot be undone.
+</Warning>
+
+## Related
+
+- Agents: the sourcing assistants that routines report through.
+- Blends: one-off workflows you start from an Agent.
+- Juicebox for Slack: connect Slack so a routine can send DMs.
+- ATS integrations: connect the ATS that some routines read.
