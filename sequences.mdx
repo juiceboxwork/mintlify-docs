@@ -315,7 +315,14 @@ If a connected mailbox is required, follow the prompt to connect one before send
 
 ## Pausing, resuming, or stopping a sequence
 
-If you want to stop, pause or resume a sequence, you can select the individual sequence from the Sequences homepage. Once that sequence has been selected, you can bulk select all candidates next to **Full name** or individually select the candidates you want to stop/resume the sequence for.
+To stop, pause, or resume a sequence, open it from the Sequences homepage. Then select the checkbox next to each candidate you want to act on.
+
+To select many runs at once, select the checkbox in the table header. Then choose one of these options:
+
+- Select **Select the first N shown** to pick the runs loaded in the table.
+- Enter a **Number of runs** (1–100) and, if needed, a number for **Skip initial runs** (0–1,000). Select **Continue**. Juicebox selects that many runs in table order, including runs the table hasn't loaded yet.
+
+Juicebox picks runs that match the table's current search and filters, with one run per contact. Bulk actions such as **Pause**, **Resume**, **Stop**, **Re-enroll**, **Shortlist**, and **Export** apply to every picked run, whether or not its row has loaded. You can select up to 100 runs at a time. To clear your selection, select the header checkbox again.
 
 <Frame>
   ![Candidate selection within a sequence for pausing, resuming, or stopping](/images/sequences/pause-resume-stop.png)
@@ -345,3 +352,28 @@ Manual controls are also helpful if you want to delay outreach, make edits, or s
 1. **Pause**: Temporarily halts all remaining steps in the sequence. Use this if you want to resume sending later.
 2. **Resume**: Continues the sequence from the next unsent step for each candidate.
 3. **Stop**: Permanently ends the sequence for the selected candidate(s). No further steps will be sent. Use this when a profile is no longer relevant, has opted out, or has already engaged outside of email.
+
+## Archive a sequence
+
+Archive a sequence when you no longer use it. Archived sequences are hidden from sequence pickers. You can archive a sequence that still has active runs.
+
+1. Open **Sequences** from the left-hand menu.
+2. Open the sequence's **…** menu and select **Archive**.
+3. In the **Archive sequence?** dialog, choose what happens to the sequence's runs:
+   - **Pause runs** (default): active runs pause. Paused runs stay paused. You can resume them later.
+   - **Stop runs**: active and paused runs end. Stopped runs can't be restarted.
+4. Review the Agents listed in the dialog. These [Agents](/juicebox-agents) are linked to the sequence and will stop adding people to it.
+5. Select **Archive**.
+
+Paused runs show an **Archived** tag. Stopped runs show **sequence archived** as the reason.
+
+While a sequence is archived:
+
+- No one can be enrolled in it. **Add to sequence** shows a message telling you to unarchive the sequence first.
+- Agents skip it. Leads an Agent already approved stay approved but aren't contacted.
+
+To unarchive a sequence, open its **…** menu and select **Restore**. Unarchiving doesn't resume any runs. Resume paused runs from the sequence or the [Outbox](/outbox#edit-pause-resume-or-stop-from-a-row).
+
+<Note>
+  Resuming a paused run also unarchives its sequence.
+</Note>
