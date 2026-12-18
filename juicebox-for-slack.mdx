@@ -223,7 +223,7 @@ Where the ATS supports it, you can also export to a general talent pool with no 
 
 Slack exports reuse the same export pipeline as the Juicebox web app, so the same rules apply:
 
-- **Export credits** — each successful export spends an org export credit. Exports fail with a clear message when the org has used up its credits for the billing period.
+- **Export credits** — each successful export uses one of your organization's export credits. Exports fail with a clear message when your organization has used up its export credits for the billing period.
 - **Contact-info policy** — if your organization requires an email or phone number before exporting, Juicebox blocks the export when neither is on file for the candidate.
 - **Restricted-domain policy** — candidates whose contact email is on a domain your organization has restricted are blocked.
 - **Duplicate detection** — if the candidate is already in the ATS (matched by LinkedIn URL), Juicebox says so and links to their existing record instead of exporting again.
@@ -445,7 +445,5 @@ When you connect Slack, Juicebox requests the following scopes:
 
   <Accordion title="What OAuth scopes does Juicebox request, and can I limit them?">
     See [Slack permissions requested](#slack-permissions-requested) above for the full list of scopes and what each one is used for. All listed scopes are required for the integration to work as documented. You can't remove individual scopes during install.
-
-    If your organization needs a narrower permission set, email [support@juicebox.ai](mailto:support@juicebox.ai) to discuss what's possible.
   </Accordion>
 </AccordionGroup>
