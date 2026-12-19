@@ -353,6 +353,24 @@ Manual controls are also helpful if you want to delay outreach, make edits, or s
 2. **Resume**: Continues the sequence from the next unsent step for each candidate.
 3. **Stop**: Permanently ends the sequence for the selected candidate(s). No further steps will be sent. Use this when a profile is no longer relevant, has opted out, or has already engaged outside of email.
 
+### Pause or resume several sequences at once
+
+To pause or resume every run in several sequences, use the Sequences list instead of opening each sequence. You need permission to manage sequences to see the checkboxes.
+
+1. Open **Sequences** from the left-hand menu.
+2. Select the checkbox next to each sequence you want to act on. To select many at once, select the checkbox in the table header.
+3. In the selection bar, select **Pause** or **Resume**.
+4. In the confirmation dialog, select **Pause runs** or **Resume runs**.
+
+You can select up to 100 sequences at a time. If you select more, the selection bar shows **Select up to 100 sequences** and the actions are unavailable. Changes can take a few minutes to apply to every run.
+
+- **Pause** pauses every active run in the selected sequences.
+- **Resume** restarts runs that a person paused or that archiving paused. Runs paused by a send error or an out-of-office reply stay paused.
+
+If you resume runs in an archived sequence, Juicebox unarchives the sequence when a run resumes.
+
+Changing the owner filter, the search, the contact search, or the archived filter clears your selection.
+
 ## Archive a sequence
 
 Archive a sequence when you no longer use it. Archived sequences are hidden from sequence pickers. You can archive a sequence that still has active runs.
@@ -364,6 +382,8 @@ Archive a sequence when you no longer use it. Archived sequences are hidden from
    - **Stop runs**: active and paused runs end. Stopped runs can't be restarted.
 4. Review the Agents listed in the dialog. These [Agents](/juicebox-agents) are linked to the sequence and will stop adding people to it.
 5. Select **Archive**.
+
+To archive several sequences at once, select their checkboxes on the Sequences list and select **Archive** in the selection bar. Juicebox skips sequences that are already archived. The same archive dialog opens, titled **Archive N sequences?**, and your choice applies to the runs of every selected sequence. You can select up to 100 sequences at a time.
 
 Paused runs show an **Archived** tag. Stopped runs show **sequence archived** as the reason.
 
