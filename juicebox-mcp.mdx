@@ -166,16 +166,22 @@ If your organization's Power Platform data policies restrict connectors, they al
 
 **Shortlist tools**
 
-- search\_shortlist — Lists the candidates saved to a project's shortlist, with optional filters (e.g. by title or school). You can also filter by tag name (`tags`), tag ID (`tagIds`), or whether a candidate is starred (`starred`). Read-only, and only for projects you're allowed to see. Available on the Business plan.
+- search\_shortlist — Lists the candidates saved to a project's shortlist, with optional filters (e.g. by title or school). Each row includes the candidate's pipeline stage (`statusId` and the stage name) and whether they're starred. You can also filter by tag name (`tags`), tag ID (`tagIds`), or whether a candidate is starred (`starred`). Read-only, and only for projects you're allowed to see. Available on the Business plan.
 - get\_candidate\_details — Pulls richer details on specific shortlisted candidates that the quick list doesn't include—like total years of experience and job tenure—so you can filter or analyze on those. Available on the Business plan.
 - get\_network — Shows which coworkers know each shortlisted candidate. For each candidate, it returns up to 5 coworkers with their tie strength, whether the candidate is in their uploaded LinkedIn connections, and the companies or schools they shared, with start and end dates. Available on the Business plan and uses no export credits. Hiring managers and sequence seats can't use it.
 
 To spot warm paths across a whole shortlist in one call, pass `includeNetwork: true` to search\_shortlist. Each row then gets a network summary: how many coworkers know the candidate and which coworker has the strongest tie. Use get\_network for the full details. The network summary is opt-in, available on the Business plan, and uses no export credits. On other plans, or if the network can't be read, the rows come back without the summary and with a note explaining why.
 
+To see each candidate's tags, pass `includeTags: true` to search\_shortlist. Each row then lists the candidate's tag names, so you don't need to run one filtered search per tag or stage to see a candidate's labels. Tags are opt-in, like the network summary. If tags can't be read, the rows come back without them and with a note explaining why. In that case, a row without tags doesn't mean the candidate has none.
+
 For example, you can ask your AI client:
 
 ```text
 Who on my team knows the candidates on the Senior Backend Engineer shortlist? Show the strongest connections first.
+```
+
+```text
+List the candidates on the Senior Backend Engineer shortlist with their stage, whether they're starred, and their tags.
 ```
 
 **Shortlist and candidate write tools**
