@@ -44,7 +44,7 @@ You can have up to 5 routines. Paused routines count toward the limit.
 1. Open **Routines** and select **New Routine**.
 2. Describe what you want in the chat: what to check, when to run, and who gets the result. Or pick a template from **Start with a template** beside the chat.
 3. Answer any questions the builder asks, such as how you want the result delivered.
-4. Choose an Agent when the builder asks. See [Choose an Agent](#choose-an-agent).
+4. Choose an Agent or project if the builder asks. See [Choose an Agent or project](#choose-an-agent-or-project).
 5. Review the draft beside the chat. It shows the title, the steps, and the schedule.
 6. Select **Test Routine** to try the draft, or keep editing in the chat.
 7. Select **Create Routine** in the header. Once created, the routine runs on its schedule.
@@ -98,12 +98,25 @@ You can also create a routine without leaving an Agent.
 - In the Agent's chat, ask for anything on a schedule. For example, "Every Friday at 4pm, summarize this week's replies." The Agent writes the routine and shows it in a pane beside the chat.
 - In the Agent's side panel, open **Routines** and click the **\+**. Pick a template, or select **Custom routine** to build one with the Agent.
 
-## Choose an Agent
+## Choose an Agent or project
 
-Each routine runs on an Agent. When the draft doesn't have one yet, the builder shows an **It needs an Agent.** card in the chat.
+A routine doesn't always need an Agent. Without one, a routine can read the intake, leads, sourcing status, pipeline, replies, and outreach conversations of any project you can open, whether or not that project has an Agent.
+
+### Choose a project
+
+When your request is about a project and the builder can't tell which one, it shows a **Choose a project** card in the chat.
+
+1. Select **Choose a project**.
+2. Pick an open project you own, are on the team of, or administer.
+
+The routine reads the project you choose. **Create Routine** stays disabled until you pick one.
+
+### Choose an Agent
+
+A routine needs an Agent to post in or read an Agent's chat, or to work with an Agent's search. When the draft needs one, the builder shows an **It needs an Agent.** card in the chat.
 
 1. Select **Choose an Agent**.
-2. Pick an Agent you own, are on the team of, or administer.
+2. Pick an open Agent you own, are on the team of, or administer.
 
 To change the Agent later, ask the builder in the chat, for example "Run this on my Senior Backend Engineer Agent." The builder shows a **Change the Agent** card. Select **Choose an Agent** and pick the new one. The routine runs on the Agent you choose. This works in both **New Routine** and **Edit Routine**.
 
@@ -180,6 +193,11 @@ The page shows the routine's **Instructions**, **Schedule**, **Agent**, **Create
 | **In progress** | The run is working. |
 | **Succeeded** | The run finished. Its summary says what it did, such as "3 messages sent" or "Nothing to do". |
 | **Failed** | The run stopped before it finished. The reason is shown in place of the summary. |
+
+A run fails, rather than succeeds, in these cases:
+
+- **The routine's Agent is closed.** Reopen the Agent, or move the routine to an open one.
+- **The Slack message could not be sent.** Every Slack DM the run tried was refused, so nothing was delivered. Only the routine's owner sees the reason Slack gave. A test that Slack refuses also fails.
 
 ## Editing a routine
 
