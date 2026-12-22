@@ -178,6 +178,10 @@ pull request for it.
 Keep the current format of the MCP page (`juicebox-mcp.mdx`): tools grouped by
 task, a short description of each, and example prompts.
 
+Bold each tool name. Start with one sentence on what the tool does. If an entry
+needs more than about three sentences, put the details in sub-bullets, with
+scope and plan last.
+
 Every tool the MCP server registers must be named on the page, even if it has
 no UI. When you update the page, check it against the full list of registered
 tools and add any that are missing.
