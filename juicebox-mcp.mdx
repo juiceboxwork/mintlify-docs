@@ -167,6 +167,15 @@ If your organization's Power Platform data policies restrict connectors, they al
 
 ### **Tools**
 
+**Connection tools**
+
+- ping — Checks that your AI client can reach Juicebox.
+- whoami — Shows the connected account: your email, organization, plan, whether analytics is available, and the scopes you approved. Use it to check which organization you're connected to or whether a scope is missing.
+
+**Knowledge tool**
+
+- answer\_product\_question — Answers questions about how Juicebox works, such as what a status means or where a feature lives. Answers come from the Juicebox product guide, not from your live projects or candidates. Read-only.
+
 **Analytics tools**
 
 - get\_schema — Shows a catalog of what data you can ask about: the available tables, fields, and example questions. You call this first so you know what you're allowed to query.
@@ -175,8 +184,10 @@ If your organization's Power Platform data policies restrict connectors, they al
 
 **Shortlist tools**
 
-- search\_shortlist — Lists the candidates saved to a project's shortlist, with optional filters (e.g. by title or school). Each row includes the candidate's pipeline stage (`statusId` and the stage name) and whether they're starred. You can also filter by tag name (`tags`), tag ID (`tagIds`), or whether a candidate is starred (`starred`). Read-only, and only for projects you're allowed to see. Available on the Business plan.
-- get\_candidate\_details — Pulls richer details on specific shortlisted candidates that the quick list doesn't include—like total years of experience and job tenure—so you can filter or analyze on those. Available on the Business plan.
+- search\_shortlist — Lists the candidates saved to a project's shortlist, with optional filters (e.g. by title or school). Each row includes the candidate's pipeline stage (`statusId` and the stage name) and whether they're starred. You can also filter by tag name (`tags`), tag ID (`tagIds`), or whether a candidate is starred (`starred`). Read-only, and only for projects you're allowed to see. Available on any paid plan.
+- get\_candidate\_details — Pulls richer details on specific shortlisted candidates that the quick list doesn't include—like total years of experience and job tenure—so you can filter or analyze on those. Available on any paid plan.
+- preview\_candidate\_details\_cost — Shows how many export credits get\_candidate\_details would use for up to 25 candidates, and whether you have enough left. Candidates already exported this billing period are free. Reveals nothing and spends nothing. Available on any paid plan.
+- get\_export\_credits — Shows how many export credits your organization has left, when the billing period ends, and when credits next refresh. Read-only. Available on any paid plan.
 - get\_network — Shows which coworkers know each shortlisted candidate. For each candidate, it returns up to 5 coworkers with their tie strength, whether the candidate is in their uploaded LinkedIn connections, and the companies or schools they shared, with start and end dates. Available on the Business plan and uses no export credits. Hiring managers and sequence seats can't use it.
 
 To spot warm paths across a whole shortlist in one call, pass `includeNetwork: true` to search\_shortlist. Each row then gets a network summary: how many coworkers know the candidate and which coworker has the strongest tie. Use get\_network for the full details. The network summary is opt-in, available on the Business plan, and uses no export credits. On other plans, or if the network can't be read, the rows come back without the summary and with a note explaining why.
@@ -221,6 +232,7 @@ Jane Doe at Acme Corp
 **Project tools**
 
 - get\_project — Gives a summary of one project: its basic info plus how much is in it (number of saved searches and shortlisted candidates). Available on the Business plan.
+- get\_intake\_notes — Reads a project's intake notes: the role brief from the intake meeting with the hiring manager. Read-only, and only for projects you're allowed to see. Meeting transcripts are never returned. Available on the Business plan.
 - create\_project — Creates a project you own, without a sourcing Agent. To create a project with an Agent, use create\_agent. You must say whether the project is private (only you, its collaborators and admins can see it) or shared with everyone in your organization. Your AI client asks you and never chooses for you. You can also add a role, a description and up to 14 collaborators from your organization. Collaborators added here get no in-app or Slack notice. Requires the `projects:write` scope.
 - manage\_project — Changes an existing project. Requires the `projects:write` scope. Pass one action per call:
   - `update_access` — Makes the project private or shared, and adds or removes collaborators. Only the people you name change. Before making a project private, your AI client confirms with you, because teammates who aren't the owner, a collaborator or an admin lose access.
@@ -248,9 +260,11 @@ These tools let you list, read, create, and edit outreach sequences without leav
 
 - list\_sequences and get\_sequence — List your organization's sequences and read one sequence's steps and settings. Work with the `analytics:read` or `sequences:write` scope. list\_sequences leaves out archived sequences by default. Pass `archived: true` to list only archived sequences.
 - open\_sequence\_editor — Opens an interactive sequence editor card in your AI client, where you can review and edit a sequence's steps.
+- load\_sequence\_editor — Loads the sequence into the editor card. The card calls this tool for you.
 - create\_sequence — Creates a new sequence, either blank or from copy you wrote.
 - edit\_sequence\_step and update\_sequence\_settings — Change a sequence's steps and settings.
 - upload\_sequence\_image and upload\_sequence\_attachment — Add images and attachments to a sequence's emails.
+- get\_sequence\_attachment — Gets a temporary download link for a file attached to one of a sequence's email steps. Works with the `analytics:read` or `sequences:write` scope. Sends nothing.
 - save\_sequence — Saves your changes to a sequence.
 - test\_sequence\_step — Renders one saved email step for a shortlisted candidate and can send it as a test to your own inbox only.
 - apply\_sequence\_edits — Applies a sequence's saved message edits to the people already in it. Requires the `outreach:write` scope. Your AI client first calls it without confirming, which changes nothing and returns how many people it would update and how many it can't. It only applies the edits after you confirm. Each person's unsent steps get the sequence's current subject, body, signature, files and unsubscribe link, personalized for that person. Emails already sent never change. Delays, schedule, senders, CC and BCC stay as each person was enrolled. People whose steps were added, removed or reordered since they were enrolled can't be updated. The result also counts people who had nothing left to send. If everyone was skipped because they had nothing left to send, the apply doesn't count as failed. With many people, it can take several minutes.
@@ -273,8 +287,17 @@ I updated the second step of the "Backend outreach" sequence. Apply the change t
 These tools enroll shortlisted candidates in a sequence. Requires the `outreach:write` scope and edit access to the project. Available on any paid plan.
 
 1. preview\_enrollment\_cost — Shows how many credits enrolling the candidates will use before anything is drafted.
-2. draft\_enrollment — Drafts the personalized emails for each candidate. Your AI client opens an enrollment preview card where you can review and edit the drafts.
+2. draft\_enrollment — Drafts the personalized emails for each candidate and returns them for you to review. Sends nothing.
 3. enroll\_in\_sequence — Enrolls the candidates using the drafts you reviewed. Enrolled candidates receive email on the sequence's schedule.
+
+Before you enroll, you can review and change the drafts with these tools. None of them send email.
+
+- get\_enrollment\_draft — Shows one candidate's full drafted emails, including each step's subject, body, attachments and sender.
+- edit\_enrollment\_draft — Changes a candidate's drafts, when they go out, or who sends them.
+- open\_enrollment\_preview — Opens the drafts in an interactive preview card in your AI client, where you can read and edit them yourself.
+- load\_enrollment\_preview — Loads the drafts into the preview card. The card calls this tool for you.
+- get\_enrollment\_attachment — Gets a temporary download link for a file attached to a drafted email.
+- upload\_enrollment\_image — Uploads an image to use in a drafted email. Your AI client then adds it to the email with edit\_enrollment\_draft.
 
 You can enroll up to 50 candidates per call. Drafts expire 24 hours after they're created, so enroll before then or draft again.
 
@@ -287,6 +310,7 @@ Enroll the starred candidates on the Senior Backend Engineer shortlist in the "B
 **Sequence run tools**
 
 - list\_sequence\_runs — Lists a sequence's runs, so you can see who is enrolled and where each run stands. Works with the `analytics:read` or `sequences:write` scope.
+- get\_sequence\_run\_emails — Reads the emails and replies in one candidate's sequence run, oldest first. Read-only, and only for sequences you're allowed to see. Requires the `analytics:read` scope. Available on the Business plan.
 - manage\_sequence\_runs — Pauses, resumes, or stops up to 50 runs per call. Name runs by run ID or by candidate within a sequence or project. Requires the `outreach:write` scope. If resuming a run changes its schedule, the tool tells you.
 - mark\_run\_response — Marks up to 50 runs as replied, with the candidate `interested` or `not_interested`. Use it when a candidate answered somewhere Juicebox can't see, such as a LinkedIn message or a call, or to correct how a reply was classified. Marking ends the run for good. Its unsent steps are cancelled and its open LinkedIn and call tasks are archived. A run that already has a booked meeting keeps its booked status, and only its response label changes. Every other marked run ends as replied. Marking a reply classified as Other as `not_interested` moves it out of Other. For each run, the tool reports its status before and after the call. It doesn't change the candidate's pipeline stage, so use update\_candidates for that. Requires the `outreach:write` scope.
 

@@ -173,6 +173,15 @@ Write:
 If a code change touches nothing the user can see, do not open a documentation
 pull request for it.
 
+## MCP tools
+
+Keep the current format of the MCP page (`juicebox-mcp.mdx`): tools grouped by
+task, a short description of each, and example prompts.
+
+Every tool the MCP server registers must be named on the page, even if it has
+no UI. When you update the page, check it against the full list of registered
+tools and add any that are missing.
+
 ## Editing rules
 
 - Prefer an edit to an existing page over a new page. Check for an existing section first.
