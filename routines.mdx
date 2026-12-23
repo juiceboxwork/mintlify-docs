@@ -5,12 +5,12 @@ hidden: true
 
 ## Introduction
 
-A routine is a set of instructions that Juicebox runs on a schedule, without you starting it. Each run looks things up, such as your pipeline, your leads, or your ATS, and creates a report or tells you in your Agent chat or in a Slack DM. You build a routine by describing it in a chat, and you can test it before it runs for real.
+A routine is a set of instructions that Juicebox runs on a schedule, without you starting it. Each run looks things up, such as your pipeline, your leads, or your ATS, and creates a report or tells you in your Agent chat, in a Slack DM, or by email. You build a routine by describing it in a chat, and you can test it before it runs for real.
 
 Routines is in beta and is available on the Business plan only. Organizations on the Free, Starter, or Growth plan don't see the **Routines** tab.
 
 <Note>
-  If your organization moves off the Business plan, Juicebox keeps your routines, but each run fails until your organization is back on the Business plan.
+  If your organization moves off the Business plan, Juicebox keeps your routines. The next run of each routine fails, and Juicebox pauses the routine. Once your organization is back on the Business plan, select **Resume routine** to start it again.
 </Note>
 
 <Note>
@@ -124,15 +124,33 @@ To change the Agent later, ask the builder in the chat, for example "Run this on
 
 ## Choose where results go
 
-The builder asks how you want each run's result delivered.
+When your request doesn't say how to deliver the result, the builder doesn't ask. It picks a Slack DM if your organization or you have Slack connected to Juicebox, and an email otherwise. The builder says in its reply how the result is sent. To use another option, name it in your request or ask the builder to change it.
 
 | Option | What happens |
 | --- | --- |
-| **Agent chat** | The result is posted in the project's Agent chat, like a message from the Agent. The routine needs a project. |
-| **Slack DM** | The result is sent as a direct message from your own Slack account, to you or to a team member by work email. |
+| **Agent chat** | The result is posted in the project's Agent chat, like a message from the Agent. Only available when the routine has an Agent. |
+| **Slack DM** | The result is sent as a Slack DM. Messages to you come from Juicebox. Messages to anyone else come from your own Slack account. Only offered when your organization or you have Slack connected. |
+| **Email** | The result is sent to you, or to anyone in your Juicebox organization at the address they sign in with. Emails to you come from Juicebox. Emails to anyone else come from your own mailbox. |
+
+Example prompts:
+
+- "Every Friday at 4pm, email me a summary of this week's replies."
+- "Every Monday, email my hiring manager how many people replied for this role."
+
+### Emails to other people
+
+An email to anyone other than you is sent as you, from your own connected mailbox. By default, Juicebox uses the mailbox for the address you sign in to Juicebox with. The builder tells you which address the emails come from, and you can ask it to use another mailbox you connected.
+
+If your default mailbox isn't connected, the builder asks you to connect it on the **Integrations** page or pick another of your mailboxes. If you have no mailbox connected, the chat shows **Your mailbox is not connected.** Select **Connect on Integrations** to connect one in a new tab. See [Email integrations](/email-integrations).
+
+### When Slack isn't installed for your organization
+
+If your organization hasn't installed Juicebox for Slack but you connected your own Slack account, Slack DMs go out from your own account. A DM you send yourself this way doesn't notify you. So when a routine DMs you, the builder has it email you the same thing too. You can drop the email once an admin installs Juicebox for Slack from **Integrations**.
+
+Templates follow the same rules. When you pick a template and Slack isn't connected, the template sends by email instead of a Slack DM. When you pick a template in an Agent's chat, it also posts the result in that chat.
 
 <Warning>
-  Slack DMs go out from your Slack account as soon as a run writes them. Nobody approves them first. Test the routine before you let it message other people.
+  Slack DMs and emails to other people go out from your accounts as soon as a run writes them. Nobody approves them first. Test the routine before you let it message other people.
 </Warning>
 
 A run can also save a report with or without an Agent (TODO: not live yet).
@@ -155,8 +173,11 @@ Juicebox checks what a routine relies on as you build it, and tells you in the c
 | Slack is not installed for your organization. | Ask an admin to install Juicebox for Slack. See Juicebox for Slack. |
 | Your Slack account is not connected. | Connect your Slack account. See Connect a Slack identity to a Juicebox account. |
 | Your Slack account needs connecting again. | Reconnect your Slack account. |
+| Your mailbox is not connected. | Select **Connect on Integrations** and connect your mailbox. See [Email integrations](/email-integrations). |
 | No ATS is connected. | Connect your ATS. See ATS integrations. |
 | The ATS is not available to this account. | Contact your admin or Juicebox support. |
+
+You can still create a routine that only waits on your own Slack account or your own mailbox. The chat shows a card such as **Its Slack DMs won't send yet** or **Its emails to other people won't send yet**. Connect the account, and the routine's messages start going out.
 
 ## Testing a routine
 
@@ -200,6 +221,8 @@ A run fails, rather than succeeds, in these cases:
 
 - **The routine's Agent is closed.** Reopen the Agent, or move the routine to an open one.
 - **The Slack message could not be sent.** Every Slack DM the run tried was refused, so nothing was delivered. Only the routine's owner sees the reason Slack gave. A test that Slack refuses also fails.
+- **The email could not be sent.** The run couldn't send an email it wrote.
+- **Your organization isn't on the Business plan.** Juicebox also pauses the routine.
 
 ## Editing a routine
 
