@@ -70,7 +70,7 @@ Example prompts:
 You can start from a template in two places:
 
 - On the **Templates** tab of the **Routines** page, select a template to open the builder with its instructions.
-- In **New Routine**, the builder suggests three templates beside the chat: **Scorecard Analysis**, **Monthly re-engagement list**, and **Weekly pipeline update**. Select **View all 6 templates** to see the full list.
+- In **New Routine**, the builder suggests three templates beside the chat: **Scorecard Analysis**, **Monthly re-engagement list**, and **Weekly pipeline update**. Select **View all 6 templates** to see the full list. If your organization has no ATS connected, the builder suggests **Weekly layoff and news watch** in place of **Scorecard Analysis**.
 
 After you pick a template, you can change what it does and when it runs in the chat before you create it.
 
@@ -82,6 +82,10 @@ After you pick a template, you can change what it does and when it runs in the c
 | **Booking Reminder** | Sends a Slack DM listing people who replied as interested in the last 7 days but haven't booked a first call. | Every weekday at 9:00 AM | No |
 | **Scorecard Analysis** | Reads new interview feedback and suggests changes to your search. | Every Monday at 9:00 AM | Yes |
 | **Reference Finder** | Finds coworkers who can give references for candidates who reached the offer stage. | Every weekday at 9:00 AM | Yes |
+| **Layoff and News Watch** | Sends new layoffs and restructuring at companies that fit the role, with sources. | Every Monday at 9:00 AM | No |
+| **Hiring Manager Feedback Chaser** | Sends an update on the pending hiring manager review for the role and where it stands. | Every Monday, Wednesday, and Friday at 9:00 AM | No |
+
+You see six templates either way. If your organization has an ATS connected, you get the first six in the table. If it doesn't, **Layoff and News Watch** takes the place of **Scorecard Analysis**, and **Hiring Manager Feedback Chaser** takes the place of **Reference Finder**.
 
 **Booking Reminder** replaces the Feedback Chaser template. It groups people into those waiting on a reply from you and those you replied to who still haven't booked, longest-waiting first. Each entry includes what the person said, how many days it's been, and the next step. It leaves out anyone who has since said no and anyone you replied to in the last two days. When nobody is on the list, it doesn't message you.
 
@@ -90,6 +94,10 @@ After you pick a template, you can change what it does and when it runs in the c
 **Pipeline Updates** sends one Slack DM with how many people you added to a sequence for the role, how many were emailed, and how many replied. It counts everyone marked as replied, even when their reply text isn't available. Each update shows how each number changed since the last update and lists who replied since then, with one line on what each person said. The first update has no changes to show, so it lists who replied in the past 7 days instead.
 
 Routines you already saved from a template keep their own instructions. Changing a template, or replacing it, doesn't change them. For example, a routine you created from Feedback Chaser keeps running as before.
+
+**Layoff and News Watch** searches the web, one company at a time, for layoffs and restructuring reported in the past 7 days. It looks at the companies your Agent's search targets. If the search names no companies, it looks at the largest employers of the people the search looks for. For each company, it sends what happened, the date, who is affected, and a link to the source. It skips news it sent in an earlier run and flags stories it isn't sure about. When there is nothing new, it doesn't message you.
+
+**Hiring Manager Feedback Chaser** checks the role's pipeline for the latest profile review you requested from a hiring manager or teammate. While the review is still pending, it sends you the reviewer's name and when you requested the review. It also sends how many profiles the reviewer approved, rejected, skipped, and has left, and how those numbers changed since the last update. When no review is pending, it doesn't message you. See [Request a review](/request-a-review).
 
 Templates that need an ATS are locked when your ATS isn't supported yet. The card shows the reason, such as **Not available for your ATS yet**. When no ATS is connected, the card shows **Connect ATS** instead.
 
