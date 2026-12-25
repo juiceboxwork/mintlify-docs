@@ -45,6 +45,12 @@ Once opened, you’ll be prompted to select and connect your company’s LinkedI
 
 ![Screenshot 2026-04-23 at 5.11.13 PM](https://raw.githubusercontent.com/juiceboxwork/docs/kb-migration/images/network-sourcing/Screenshot_2026-04-23_at_5-11-13_PM.png)
 
+<Note>
+  If your Business org hasn't connected a company yet, Juicebox may connect it for you automatically overnight. This only happens when your org's email domain, the company's homepage or LinkedIn page, and your members' profiles all point to the same company. Juicebox then imports your employee list itself.
+
+  If Juicebox can't confirm a match, it doesn't connect your org. An admin still needs to select the company on this setup page. If an automatic import fails, select **Re-sync** in the Network sourcing section to try again.
+</Note>
+
 <Warning>
   Please ensure the correct company is selected in this step, as this **cannot** be changed.
 </Warning>
@@ -64,6 +70,14 @@ Then, you can invite your Google Workspace or Microsoft 365 admin to grant Juice
 If your workspace is not currently supported or your IT admin would rather upload this information via a static CSV file, you can select **Add employees** in the top right corner of the Network sourcing section. This is also a great route to take if there is a one-off employee you’d like to add to the database!
 
 ![ai-edited-image](https://raw.githubusercontent.com/juiceboxwork/docs/kb-migration/images/network-sourcing/ai-edited-image.png)
+
+<Note>
+  On the Business plan, Juicebox can also keep your employee list in sync with Slack. If your Slack workspace is connected to Juicebox and you already have an employee directory, Juicebox adds new active coworkers from Slack every night.
+
+  - Slack guests, bots, and deactivated users aren't added.
+  - People already in your employee directory aren't duplicated.
+  - If the Slack connection is revoked or is missing permissions, the nightly sync stops. Reconnect Slack to resume it.
+</Note>
 
 #### 3. Keeping your data fresh
 
