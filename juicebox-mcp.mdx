@@ -180,7 +180,7 @@ If your organization's Power Platform data policies restrict connectors, they al
 
 - **get\_schema** — Shows a catalog of what data you can ask about: the available tables, fields, and example questions. You call this first so you know what you're allowed to query.
 - **get\_data** — Runs a read-only report and returns rows of data (e.g. counts, breakdowns, activity). It's the actual "answer my analytics question" tool, always limited to your organization's data.
-- **resolve** — Turns a human name or link into the internal ID the system needs. You give it a project name, a teammate's name/email, a sequence title, or an agent name (and it hands back the matching ID), so other tools can act on the right thing.
+- **resolve** — Turns a human name or link into the internal ID that Juicebox needs. You give it a project name, a teammate's name/email, a sequence title, or an Agent name (and it hands back the matching ID), so other tools can act on the right thing.
 
 #### Shortlist tools
 
@@ -188,7 +188,7 @@ If your organization's Power Platform data policies restrict connectors, they al
   - Each row includes the candidate's pipeline stage (`statusId` and the stage name) and whether they're starred.
   - You can also filter by tag name (`tags`), tag ID (`tagIds`), or whether a candidate is starred (`starred`).
   - Read-only, and only for projects you're allowed to see. Available on any paid plan.
-- **get\_candidate\_details** — Pulls richer details on specific shortlisted candidates that the quick list doesn't include—like total years of experience and job tenure—so you can filter or analyze on those. Available on any paid plan.
+- **get\_candidate\_details** — Pulls richer details on specific shortlisted candidates that the quick list doesn't include, like total years of experience and job tenure. Use them to filter or analyze candidates. Available on any paid plan.
 - **preview\_candidate\_details\_cost** — Shows how many export credits get\_candidate\_details would use for up to 25 candidates, and whether you have enough left. Candidates already exported this billing period are free. Reveals nothing and spends nothing. Available on any paid plan.
 - **get\_export\_credits** — Shows how many export credits your organization has left, when the billing period ends, and when credits next refresh. Read-only. Available on any paid plan.
 - **get\_network** — Shows which coworkers know each shortlisted candidate.
@@ -312,7 +312,7 @@ These tools let you list, read, create, and edit outreach sequences without leav
   - Requires the `outreach:write` scope.
 - **archive\_sequence** — Archives or unarchives a sequence.
   - Archiving hides the sequence from the sequence list, stops its active runs from sending, and keeps anyone from being enrolled. Nothing is deleted.
-  - Before archiving, your AI client tells you how many active runs the sequence has, whether it has paused runs, and which agents use it. If the sequence has active or paused runs, you choose whether to pause or stop them.
+  - Before archiving, your AI client tells you how many active runs the sequence has, whether it has paused runs, and which Agents use it. If the sequence has active or paused runs, you choose whether to pause or stop them.
   - Unarchiving happens right away. Runs paused by archiving stay paused until you resume them with manage\_sequence\_runs.
   - Requires both the `sequences:write` and `outreach:write` scopes, for archiving and unarchiving alike.
 - **update\_sequence\_access** — Makes a sequence private or shared, and adds or removes a private sequence's collaborators by teammate name or email.
@@ -415,13 +415,13 @@ What LinkedIn and call tasks do I have? I sent the connection request to Jane Do
 
 #### Agent tools
 
-- **get\_agent\_schema** — Explains how recruiting agents work: what you need to create/configure one, the lifecycle (start, pause, resume, close, reopen), and current limits. You read this first before creating an agent.
-- **create\_agent** — Creates a new automated recruiting agent for a role (or fine-tunes an existing one).
-  - If you give it enough about the role, it sets up and starts searching for candidates in one step; if not, it asks a follow-up question.
+- **get\_agent\_schema** — Explains how recruiting Agents work: what you need to create or configure one, the lifecycle (start, pause, resume, close, reopen), and current limits. You read this first before creating an Agent.
+- **create\_agent** — Creates a new automated recruiting Agent for a role (or fine-tunes an existing one).
+  - If you give it enough about the role, it sets up and starts searching for candidates in one step. If not, it asks a follow-up question.
   - For a new Agent, your AI client asks whether it should be private or shared with your organization.
   - You can also add up to 14 collaborators from your organization.
-- **start\_sourcing** — Tells an already-set-up agent to begin actively searching for candidates. Usually not needed since create\_agent starts automatically, but useful for restarting or retrying.
-- **manage\_agent** — Controls an existing agent's lifecycle: pause, resume, close, or reopen it.
+- **start\_sourcing** — Tells an already-set-up Agent to begin actively searching for candidates. Usually not needed since create\_agent starts automatically, but useful for restarting or retrying.
+- **manage\_agent** — Controls an existing Agent's lifecycle: pause, resume, close, or reopen it.
 - **check\_agent\_status** — Shows where an Agent stands. If the Agent is paused, it also says why, for example because your organization ran out of Agent credits.
 - **get\_agent\_credits** — Shows how your organization pays for Agents: with Agent credits or with Agent slots.
   - On credit-billed plans, it also shows your balance, the credits left after running batches set theirs aside, this period's allocation, a warning when you have 50%, 20% or no credits left, and what one daily batch costs.
