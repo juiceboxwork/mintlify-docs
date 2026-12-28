@@ -127,7 +127,7 @@ A few things to know:
 
 1. Select the checkbox on each row you want. A checkbox selects the row's run, so two emails from the same run count once.
 2. Review the bar at the bottom of the page. It shows how many runs you selected.
-3. Select **Pause**, **Resume**, or **Stop**.
+3. Select **Pause**, **Reschedule**, **Resume**, or **Stop**.
 
 <Frame caption="Example data.">
   ![Three selected rows in the outbox with the bulk bar showing Pause, Resume, and Stop](/images/sequences/outbox-bulk-actions.png)
@@ -136,6 +136,7 @@ A few things to know:
 Each button shows how many of the selected runs it applies to:
 
 - **Pause** applies to active runs.
+- **Reschedule** applies to runs whose next scheduled email is in your selection. It appears only when your selection includes at least one such email. See [Reschedule selected runs](#reschedule-selected-runs).
 - **Resume** applies to paused runs. Runs paused by a send error are not resumed.
 - **Stop** applies to every selected run.
 
@@ -145,6 +146,25 @@ To select many runs quickly, select the checkbox in the list header. Then choose
 - Enter a **Number of runs** and, if needed, a number for **Skip initial runs**. Select **Continue**. Juicebox selects that many runs in send order, including runs further down the list.
 
 You can select up to 100 runs at a time. Select **×** in the bar to clear your selection. Changing a filter also clears it.
+
+### Reschedule selected runs
+
+Use **Reschedule** to move the next email for several runs to a new date and time. For example, push outreach past a holiday or move sends to the start of the work week.
+
+1. Select the rows for each run's next **Scheduled** email.
+2. Select **Reschedule** in the bar.
+3. Choose a date and a time. The time uses your own timezone. The default is tomorrow at 9:00 AM. You can pick a time up to 89 days from today.
+4. Select **Reschedule** to confirm.
+
+Juicebox moves each run's next scheduled email to the new time. The emails after it follow their usual delays from that new time.
+
+Only some emails can move:
+
+- The run must be active, and the email must be the run's next step with the status **Scheduled**.
+- **In queue** emails and later steps in a run are skipped.
+- Runs whose next step is a LinkedIn or call task are skipped.
+
+If a reschedule can't finish, Juicebox pauses the run as **Reschedule failed**. Resume it like any other paused run.
 
 ## What you can see
 
