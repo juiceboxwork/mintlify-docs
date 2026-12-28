@@ -322,7 +322,7 @@ To select many runs at once, select the checkbox in the table header. Then choos
 - Select **Select the first N shown** to pick the runs loaded in the table.
 - Enter a **Number of runs** (1–100) and, if needed, a number for **Skip initial runs** (0–1,000). Select **Continue**. Juicebox selects that many runs in table order, including runs the table hasn't loaded yet.
 
-Juicebox picks runs that match the table's current search and filters, with one run per contact. Bulk actions such as **Pause**, **Resume**, **Stop**, **Re-enroll**, **Shortlist**, and **Export** apply to every picked run, whether or not its row has loaded. You can select up to 100 runs at a time. To clear your selection, select the header checkbox again.
+Juicebox picks runs that match the table's current search and filters, with one run per contact. Bulk actions such as **Pause**, **Reschedule**, **Resume**, **Stop**, **Re-enroll**, **Shortlist**, and **Export** apply to every picked run, whether or not its row has loaded. You can select up to 100 runs at a time. To clear your selection, select the header checkbox again.
 
 <Frame>
   ![Candidate selection within a sequence for pausing, resuming, or stopping](/images/sequences/pause-resume-stop.png)
@@ -352,6 +352,7 @@ Manual controls are also helpful if you want to delay outreach, make edits, or s
 1. **Pause**: Temporarily halts all remaining steps in the sequence. Use this if you want to resume sending later.
 2. **Resume**: Continues the sequence from the next unsent step for each candidate.
 3. **Stop**: Permanently ends the sequence for the selected candidate(s). No further steps will be sent. Use this when a profile is no longer relevant, has opted out, or has already engaged outside of email.
+4. **Reschedule**: Moves the next scheduled email for each selected run to a new date and time. Choose the date and time in your own timezone, up to 89 days out. The default is tomorrow at 9:00 AM. The emails after it follow their usual delays from the new time. Only an active run whose next step is a **Scheduled** email can move. Runs whose next step is a LinkedIn or call task are skipped. If a reschedule can't finish, Juicebox pauses the run as **Reschedule failed**. You can resume it like any paused run.
 
 ### Pause or resume several sequences at once
 
@@ -365,7 +366,7 @@ To pause or resume every run in several sequences, use the Sequences list instea
 You can select up to 100 sequences at a time. If you select more, the selection bar shows **Select up to 100 sequences** and the actions are unavailable. Changes can take a few minutes to apply to every run.
 
 - **Pause** pauses every active run in the selected sequences.
-- **Resume** restarts runs that a person paused or that archiving paused. Runs paused by a send error or an out-of-office reply stay paused.
+- **Resume** restarts runs that a person paused, that archiving paused, or that a failed reschedule paused. Runs paused by a send error or an out-of-office reply stay paused.
 
 If you resume runs in an archived sequence, Juicebox unarchives the sequence when a run resumes.
 
