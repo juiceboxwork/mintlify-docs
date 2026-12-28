@@ -71,3 +71,32 @@ When every Agent slot on your plan is in use, Juicebox tells you that your organ
 - **Close an unused Agent.** If an Agent is out of leads, Juicebox shows a callout naming its project and noting it still uses a plan slot. Close it if you don't plan to recalibrate it. Select **Review Agents** or **See all Agents** to find Agents to close.
 - **Ask an admin.** If you can't close the Agent or change the plan yourself, select an admin and send a request. The admin can close unused Agents or buy more.
 - **Add Agents.** Admins can add Agents from the same dialog, as described above.
+
+## Agent trials
+
+An Agent trial lends your organization extra Agent slots until a set end date. Agent trials apply to organizations on a Business plan and to organizations on a Business plan trial. Use the trial slots to run more Agents than your paid Agent limit allows, then buy Agents to keep the ones you want.
+
+While a trial is active, your Agent capacity is your paid Agents plus your trial Agents. When you start an Agent after every paid slot is in use, the Agent takes a trial slot.
+
+### See which Agents use trial slots
+
+- **Trial badge:** Active Agents on a trial slot show a **Trial** badge on project cards, in the **Projects** list, and in the Agent rail on the Agent page.
+- **Start and cadence confirmations:** When starting an Agent or raising its daily cadence puts it on a trial slot, Juicebox shows "Uses a trial Agent. Closes _date_."
+- **Settings > Agents:** Under **Agents used**, a row shows **Trial Agents: _N_** and **Ends _date_**.
+
+Trial end dates are shown in Pacific time.
+
+### Before the trial ends
+
+Juicebox emails organization admins 3 days before the trial ends and again on the day it ends. The email lists the Agents that may close if your paid Agents can't cover them.
+
+During those last 3 days, a banner reads "Your Agent trial ends on _date_." Select **Buy Agents** to open **Settings > Agents** and [add Agents](#add-agents) before the trial ends.
+
+### When the trial ends
+
+When the trial ends, Juicebox closes Agents on trial slots until your usage fits your paid Agent limit. Juicebox closes the most recent trial claims first. Closed trial Agents show as **Trial Completed**.
+
+- Agents that didn't start on a trial slot are never closed.
+- If your Business plan trial ends and your organization moves to Starter or Growth, every Agent on a trial slot closes.
+
+To restart a Trial Completed Agent, [add Agents](#add-agents) to your plan, then restart the Agent.
