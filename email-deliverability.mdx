@@ -213,6 +213,8 @@ Open: [app.juicebox.ai/account?tab=calendar](https://app.juicebox.ai/account?tab
 
 Under **Account → Email Drafts**, **Don't request draft access** stops Juicebox from asking for draft-compose permission when members connect a mailbox. While the setting is on, Juicebox drops the compose scope from every Google and Microsoft mailbox connect and reconnect. Mailboxes connected under it can still send and receive email, but Juicebox won't create response drafts in them. The **Create drafts in my mailbox** option is hidden on both the mailbox settings dialog and the sequence onboarding card. A member cannot re-enable drafts by reconnecting an affected mailbox while the setting is on.
 
+Drafts in the mailbox are only supported for Gmail and Microsoft mailboxes. Juicebox doesn't create drafts in mailboxes connected through IMAP or Exchange (EWS), so the **Create drafts in my mailbox** option is hidden for them regardless of this setting.
+
 ### Admin settings for deliverability
 
 Organization admins have a few additional levers under **Account → Organization settings** that apply across the whole team. These are the highest-leverage controls for deliverability because they set defaults and ceilings that every member operates within.
