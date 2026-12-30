@@ -36,8 +36,9 @@ Use the controls at the top of the page and above the list to narrow what you se
 - **Search for recipient:** Enter a recipient's name or email address.
 - **Sequence:** Choose one sequence, or leave it on **All sequences**.
 - **Status:** Choose one or more statuses, or leave it on **All statuses**.
+- **Step:** Choose one or more steps, from **Step 1** to **Step 20**. The list shows only emails at those steps of their sequences.
 
-Your date range, mailbox, sequence, and status filters are saved in the page link. Copy the link from your browser to share the same view with a team member. The recipient search is not saved in the link.
+Your date range, mailbox, sequence, status, and step filters are saved in the page link. Copy the link from your browser to share the same view with a team member. The recipient search is not saved in the link. Select **Clear** next to the filters to remove the sequence, status, and step filters.
 
 <Note>
   A team member who opens your link sees only the mailboxes and sequences they have access to.
@@ -125,7 +126,7 @@ A few things to know:
 
 ## Act on several runs at once
 
-1. Select the checkbox on each row you want. A checkbox selects the row's run, so two emails from the same run count once.
+1. Select the checkbox on each row you want. A checkbox selects the row's run, so two emails from the same run count once. To select a range, hold Shift and select another checkbox. Juicebox selects or clears every row between it and the last row you clicked.
 2. Review the bar at the bottom of the page. It shows how many runs you selected.
 3. Select **Pause**, **Reschedule**, **Resume**, or **Stop**.
 
@@ -136,7 +137,7 @@ A few things to know:
 Each button shows how many of the selected runs it applies to:
 
 - **Pause** applies to active runs.
-- **Reschedule** applies to runs whose next scheduled email is in your selection. It appears only when your selection includes at least one such email. See [Reschedule selected runs](#reschedule-selected-runs).
+- **Reschedule** applies to selected runs that have a next scheduled email. Selecting any row of a run, including a sent email, lets Reschedule move that run's next scheduled email. See [Reschedule selected runs](#reschedule-selected-runs).
 - **Resume** applies to paused runs. Runs paused by a send error are not resumed.
 - **Stop** applies to every selected run.
 
@@ -151,10 +152,14 @@ You can select up to 100 runs at a time. Select **×** in the bar to clear your 
 
 Use **Reschedule** to move the next email for several runs to a new date and time. For example, push outreach past a holiday or move sends to the start of the work week.
 
-1. Select the rows for each run's next **Scheduled** email.
+1. Select a row for each run you want to move. Any row of the run works, including a sent email.
 2. Select **Reschedule** in the bar.
 3. Choose a date and a time. The time uses your own timezone. The default is tomorrow at 9:00 AM. You can pick a time up to 89 days from today.
 4. Select **Reschedule** to confirm.
+
+<Tip>
+  To move only runs that are still on a given step, filter by **Step** first. For example, choose **Step 2** before you select rows. Runs already past that step are skipped.
+</Tip>
 
 Juicebox moves each run's next scheduled email to the new time. The emails after it follow their usual delays from that new time.
 
