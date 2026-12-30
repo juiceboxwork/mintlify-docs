@@ -453,7 +453,7 @@ To keep Juicebox fast and reliable, the MCP server limits how much each user can
 | get\_candidate\_details | — | 750 | 1,500 |
 | check\_agent\_status | — | 120 | 500 |
 
-- **Shortlist rows:** add\_to\_shortlist accepts up to 1,000 rows per hour and 2,000 per day per user. Rows you send again and rows that match no one also count. Up to 1,500 people per day can be new to your organization's contacts.
+- **Shortlist adds:** add\_to\_shortlist can add up to 3,000 people per day per user. It can also look up 3,000 rows per hour and 6,000 per day per user. A person you add by LinkedIn URL uses one lookup. A person you add by name uses two: one to find matches and one to add the match you choose. Rows you send again and rows that match no one also use lookups.
 - **Tags per call:** update\_candidates accepts at most 10 tags per call, across all tags added and removed.
 - **Organization tag limit:** An organization can have at most 1,000 tags. manage\_tags refuses to create tags past this limit, so delete unused tags first. update\_candidates doesn't create new tags past the limit.
 - **Tag-list changes:** Creating, renaming, recoloring, and deleting tags (including tags that update\_candidates creates) is limited to 10 changes per minute and 100 per day per user.
