@@ -23,6 +23,21 @@ Open the projects page and select **Import Job from ATS / CRM**. You will then s
 
 Follow the regular [export](/exports) steps and select **Export to Workday** on either an individual profile or a bulk export. After exporting, you will see the profile created in your Workday account.
 
+#### Sourcing tags
+
+Juicebox tags each new candidate it exports to a Workday job with who sourced them:
+
+| Tag | Applied when |
+| --- | --- |
+| `Juicebox-Agent` | A Juicebox Agent sourced the candidate. For example, the Agent found or previewed the profile, or started the export. |
+| `Juicebox-Recruiter` | A recruiter sourced the candidate in Juicebox. |
+
+Juicebox doesn't tag a candidate who is already in Workday for that job.
+
+<Note>
+  Juicebox can't create tags in Workday. It can only add a tag that already exists. Create both tags in Workday first. See [Step 7: Create the sourcing tags](#step-7-create-the-sourcing-tags-optional). Until a tag exists, exports still succeed, but Juicebox doesn't tag the candidates.
+</Note>
+
 ### View profiles already in Workday
 
 Juicebox will tag profiles that already exist in Workday. You will see the last modified date, as well as the option to view the profile directly in Workday by clicking the **View in ATS** button.
@@ -45,6 +60,8 @@ There are three main steps to set up the integration in Workday:
 1. Create a new integration system user (ISU) and a security group for that user.
 2. Assign the required permissions to the security group and activate the changes.
 3. Generate a new API client.
+
+To use [sourcing tags](#sourcing-tags), also create two candidate tags in Workday. This step is optional. See [Step 7](#step-7-create-the-sourcing-tags-optional).
 
 <Note>
   Estimated, overall setup time: 30 minutes.
@@ -222,6 +239,24 @@ After making any changes to your Workday security policy settings, apply those c
     <Frame>
       ![The regenerated refresh token](/images/help/ats-setup/workday-22.jpg)
     </Frame>
+
+## Step 7: Create the sourcing tags (optional)
+
+Juicebox adds [sourcing tags](#sourcing-tags) to exported candidates only if the tags already exist in Workday. If you don't want sourcing tags, skip this step. You can create the tags before or after you connect Workday to Juicebox.
+
+1. In Workday, search for the **Maintain Candidate Tags** task and open it.
+2. Add two tags with these exact names:
+
+   - `Juicebox-Agent`
+   - `Juicebox-Recruiter`
+
+Workday secures the **Maintain Candidate Tags** task to the **Set Up: Recruiting** domain. If you can't run the task, ask your Workday admin to create the tags.
+
+<Note>
+  The tag names must match exactly, including the capital letters and the hyphen. Juicebox treats a tag named `juicebox-agent` or `Juicebox Agent` as missing and doesn't tag the candidate.
+</Note>
+
+Juicebox reads your Workday tags from a synced copy, not live from Workday. After you create a tag, Juicebox starts adding it after the next sync. Juicebox doesn't go back and tag candidates that it exported before then.
 
 ## Setting up the integration
 
