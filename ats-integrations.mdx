@@ -62,6 +62,40 @@ _Contact your Juicebox Account Executive to determine whether your integration s
 
 You can also export a candidate to a specific job (or, when the ATS supports it, to the general talent pool) directly from Slack. See [Export a candidate to your ATS from Slack](/juicebox-for-slack#export-a-candidate-to-your-ats-from-slack).
 
+### Sourcing tags
+
+Juicebox tags each new candidate it exports with who sourced them. Use the tags in your ATS to filter candidates or report on Agent-sourced versus recruiter-sourced hires.
+
+| Tag | Applied when |
+| --- | --- |
+| `Juicebox-Agent` | A Juicebox Agent sourced the candidate. For example, the Agent found or previewed the profile, or started the export. |
+| `Juicebox-Recruiter` | A recruiter sourced the candidate in Juicebox. |
+
+Juicebox adds sourcing tags on exports to these tools:
+
+- [Ashby](/help/ats-setup/ashby#sourcing-tags)
+- [Greenhouse](/help/ats-setup/greenhouse), including prospects you export without a job
+- [Lever](/help/ats-setup/lever)
+- [Pinpoint](/help/ats-setup/pinpoint)
+- [Recruitee](/help/ats-setup/recruitee)
+- [SmartRecruiters](/help/ats-setup/smartrecruiters)
+- [SAP SuccessFactors](/help/ats-setup/sap-successfactors)
+- [Teamtailor](/help/ats-setup/teamtailor)
+- [TrackerRMS](/help/ats-setup/trackerrms)
+- [Workable](/help/ats-setup/workable)
+- [Workday](/help/ats-setup/workday#sourcing-tags)
+- [Zoho Recruit](/help/ats-setup/zoho-recruit)
+
+Juicebox also tags candidates you export to a job pool. The tag appears once your ATS finishes processing the pool submission.
+
+Keep these points in mind:
+
+- **Existing candidates aren't tagged.** If the candidate is already on the job in your ATS, Juicebox skips the tag.
+- **A tag problem never blocks the export.** If Juicebox can't add the tag, the candidate still exports without it.
+- **Pinpoint** shows the tag as `Juicebox-Agent:custom_juicebox` or `Juicebox-Recruiter:custom_juicebox`.
+- **TrackerRMS** replaces the candidate's existing tag with the sourcing tag.
+- **Workday** can't create tags. Create both tags in Workday first, with names that match exactly. See [Create the sourcing tags](/help/ats-setup/workday#step-7-create-the-sourcing-tags-optional).
+
 ### One-click re-export
 
 Once you've exported at least one profile to an ATS integration, you’ll see a “1-Click Export” button with the ATS icon appear on subsequent profiles. This allows you to export new profiles in bulk directly to your job/project without needing to reselect it each time.
