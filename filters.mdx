@@ -111,6 +111,31 @@ You can solve for this by using our “Exclude” field, which is a stop-sign ic
 - **Location:** Someone in California, who is not in Los Angeles <img src="https://raw.githubusercontent.com/juiceboxwork/docs/kb-migration/images/filters/Screenshot_2026-02-13_at_3-51-20_PM.png" alt="Screenshot 2026-02-13 at 3.51.20 PM" />
 - **Job Title:** Software Engineer, who is not a Software Engineering Manager <img src="https://raw.githubusercontent.com/juiceboxwork/docs/kb-migration/images/filters/Screenshot_2026-02-13_at_3-52-42_PM.png" alt="Screenshot 2026-02-13 at 3.52.42 PM" />
 
+#### Excluding with plain language
+
+You can also create exclusions by describing them in your search prompt or by asking the Agent to edit your filters. Juicebox can add exclusion filters for skills, past job titles, company types (such as staffing firms), and past, company HQ, and university locations.
+
+Your wording decides what Juicebox creates:
+
+- **Firm wording** such as "exclude", "no", or "never" creates a hard exclusion filter. Juicebox removes every matching profile from your results.
+- **Soft wording** such as "avoid", "ideally not", or "deprioritize" creates a [criterion](/criteria) instead. Matching profiles stay in your results but rank lower.
+
+For example:
+
+```text
+Backend engineers in New York with no PHP experience who have never worked as a consultant
+```
+
+```text
+Account executives in Chicago, ideally not from staffing agencies
+```
+
+The first prompt adds excluded filters for the PHP skill and the Consultant past title. The second prompt adds a criterion that ranks staffing agency candidates lower.
+
+<Note>
+  When you exclude only a company type or industry, the exclusion applies to the candidate's current employer. To also rule out past employers, say so in your prompt, for example "has never worked at a staffing agency".
+</Note>
+
 ## Additional Filters
 
 Advanced company filters allow you to construct complex searches based on data such as company funding stage, funding amount raised, investors, and revenue. They work the same as other filters, but contain some additional configuration options.
